@@ -3,29 +3,25 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_white"
-    android:padding="24dp">
+    android:background="@color/background_white">
 
-    <TextView
-        android:id="@+id/tvPeriodTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Periode eintragen"
-        android:textColor="@color/pastel_lavender"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarPeriod"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:title="Periode eintragen"
+        app:titleTextColor="@color/pastel_lavender"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/cardDatePicker"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_margin="24dp"
         app:cardCornerRadius="20dp"
         app:cardElevation="2dp"
         app:strokeWidth="0dp"
-        app:layout_constraintTop_toBottomOf="@id/tvPeriodTitle">
+        app:layout_constraintTop_toBottomOf="@id/toolbarPeriod">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -59,13 +55,29 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnSavePeriod"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:text="Speichern"
-        app:cornerRadius="30dp"
-        android:backgroundTint="@color/soft_pink"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_margin="24dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSavePeriod"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Speichern"
+            app:cornerRadius="30dp"
+            android:backgroundTint="@color/soft_pink" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBackPeriod"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="8dp"
+            android:text="Abbrechen / Zurück"
+            android:textColor="@color/pastel_lavender" />
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

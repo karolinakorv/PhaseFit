@@ -1,6 +1,8 @@
 package at.fhj.phasefit;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -13,6 +15,9 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
+
+import java.util.Calendar;
+import java.util.concurrent.TimeUnit;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -43,14 +48,12 @@ public class MainActivity extends AppCompatActivity {
         MaterialButton btnLogMood = findViewById(R.id.btnLogMood);
         MaterialButton btnViewInsights = findViewById(R.id.btnViewInsights);
         
-        // Let's add the workout button link
         findViewById(R.id.tvWorkoutRecommendation).setOnClickListener(v -> {
             startActivity(new Intent(MainActivity.this, WorkoutActivity.class));
         });
 
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
 
-        // Set Up Click Listeners
         btnLogPeriod.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, PeriodLogActivity.class)));
         btnLogSymptoms.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, SymptomsActivity.class)));
         btnLogMood.setOnClickListener(v -> showToast("Stimmungs-Check kommt bald ✨"));
@@ -73,14 +76,68 @@ public class MainActivity extends AppCompatActivity {
             return false;
         });
 
-        // Mock Initial Data
-        updateDashboard("Follikelphase", 8, "Hoch ✨", "Bereit für HIIT", 
-            "In der Follikelphase steigt dein Östrogenspiegel. Perfekt für kraftvolles Training wie HIIT oder Kraftsport! (Klicke hier für Details)");
+        calculateAndDisplayPhase();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Update whenever we come back to the app
+        calculateAndDisplayPhase();
+    }
+
+    private void calculateAndDisplayPhase() {
+        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
+        long lastPeriodStart = prefs.getLong("last_period_start", -1);
+
+        if (lastPeriodStart == -1) {
+            updateDashboard("Unbekannt", 0, "Logge Daten", "Warte auf Input", 
+                "Bitte trage deine letzte Periode ein, damit ich deinen Zyklus berechnen kann! ✨");
+            return;
+        }
+
+        long diffInMillis = System.currentTimeMillis() - lastPeriodStart;
+        long diffInDays = TimeUnit.MILLISECONDS.toDays(diffInMillis);
+        
+        // Cycle day (1-based, assuming 28 day average for now)
+        int cycleDay = (int) (diffInDays % 28) + 1;
+
+        String phase;
+        String energy;
+        String readiness;
+        String recommendation;
+
+        if (cycleDay <= 5) {
+            phase = "Menstruation";
+            energy = "Niedrig ☁️";
+            readiness = "Sanftes Training";
+            recommendation = "Dein Körper reinigt sich. Gönn dir Ruhe oder sanftes Yoga.";
+        } else if (cycleDay <= 13) {
+            phase = "Follikelphase";
+            energy = "Steigend 📈";
+            readiness = "Bereit für Action";
+            recommendation = "Dein Östrogen steigt! Perfekt für Krafttraining oder neue Projekte.";
+        } else if (cycleDay == 14) {
+            phase = "Ovulation";
+            energy = "Maximum 🔥";
+            readiness = "High Performance";
+            recommendation = "Du bist am leistungsfähigsten. Zeit für Sprints oder HIIT!";
+        } else {
+            phase = "Lutealphase";
+            energy = "Abnehmend 🌙";
+            readiness = "Moderates Training";
+            recommendation = "Zeit für Ausdauer oder Pilates. Hör auf dein Bauchgefühl.";
+        }
+
+        updateDashboard(phase, cycleDay, energy, readiness, recommendation);
     }
 
     private void updateDashboard(String phase, int day, String energy, String readiness, String recommendation) {
         if (tvCurrentPhase != null) tvCurrentPhase.setText(phase);
-        if (tvPhaseDay != null) tvPhaseDay.setText("Tag " + day + " von 28");
+        if (tvPhaseDay != null) {
+            if (day > 0) tvPhaseDay.setText("Tag " + day + " von 28");
+            else tvPhaseDay.setText("Keine Daten");
+        }
         if (tvEnergyLevel != null) tvEnergyLevel.setText(energy);
         if (tvReadiness != null) tvReadiness.setText(readiness);
         if (tvWorkoutRecommendation != null) tvWorkoutRecommendation.setText(recommendation);

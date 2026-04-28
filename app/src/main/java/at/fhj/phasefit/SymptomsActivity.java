@@ -19,8 +19,8 @@ public class SymptomsActivity extends AppCompatActivity {
 
         ChipGroup cgSymptomsList = findViewById(R.id.cgSymptomsList);
         Button btnSaveSymptoms = findViewById(R.id.btnSaveSymptoms);
+        Button btnBack = findViewById(R.id.btnBackSymptoms);
 
-        // Extensive list of symptoms
         List<String> symptoms = Arrays.asList(
                 "Abgeschlagenheit", "Akne", "Angstgefühle", "Blähungen", "Brustspannen",
                 "Durchfall", "Empfindlichkeit", "Fressattacken", "Gereiztheit",
@@ -30,7 +30,6 @@ public class SymptomsActivity extends AppCompatActivity {
                 "Verstopfung", "Wassereinlagerungen"
         );
 
-        // Sort alphabetically
         Collections.sort(symptoms);
 
         for (String symptom : symptoms) {
@@ -47,5 +46,7 @@ public class SymptomsActivity extends AppCompatActivity {
             Toast.makeText(this, "Symptome gespeichert! 🌸", Toast.LENGTH_SHORT).show();
             finish();
         });
+
+        btnBack.setOnClickListener(v -> finish());
     }
 }
