@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Cute Palette -->
+    <color name="baby_pink">#FFD1DC</color>
+    <color name="baby_purple">#E0BBE4</color>
+    <color name="soft_pink">#FFB7CE</color>
+    <color name="pastel_lavender">#D291BC</color>
+    <color name="background_white">#FAFAFA</color>
+
+    <color name="primaryColor">#FFB7CE</color>
+    <color name="primaryVariant">#FFD1DC</color>
+    <color name="secondaryColor">#E0BBE4</color>
+</resources>

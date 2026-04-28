@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_white"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/tvSymptomsTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Wie geht es dir heute?"
+        android:textColor="@color/pastel_lavender"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintTop_toBottomOf="@id/tvSymptomsTitle"
+        app:layout_constraintBottom_toTopOf="@id/btnSaveSymptoms">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/cgSymptomsList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:chipSpacingVertical="8dp">
+            <!-- Chips will be added dynamically in alphabetical order -->
+        </com.google.android.material.chip.ChipGroup>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSaveSymptoms"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="Symptome speichern"
+        app:cornerRadius="30dp"
+        android:backgroundTint="@color/baby_purple"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
