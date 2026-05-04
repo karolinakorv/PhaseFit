@@ -1,62 +1,154 @@
 package at.fhj.phasefit;
 
-import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.widget.Button;
+import android.widget.GridView;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.datepicker.MaterialDatePicker;
 import androidx.core.util.Pair;
 import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.List;
 import java.util.Locale;
+
+import at.fhj.phasefit.database.AppDatabase;
+import at.fhj.phasefit.database.PeriodEntry;
 
 public class PeriodLogActivity extends AppCompatActivity {
 
-    private TextView tvSelectedRange;
-    private long selectedStartDate = -1;
+    private TextView tvMonthName;
+    private GridView gvCalendar;
+    private PeriodHistoryAdapter historyAdapter;
+    private Calendar currentDisplayedMonth;
+    private AppDatabase db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_period_log);
 
-        Button btnSelectDateRange = findViewById(R.id.btnSelectDateRange);
-        tvSelectedRange = findViewById(R.id.tvSelectedRange);
-        Button btnSavePeriod = findViewById(R.id.btnSavePeriod);
-        Button btnBack = findViewById(R.id.btnBackPeriod);
+        db = AppDatabase.getInstance(this);
+        currentDisplayedMonth = Calendar.getInstance();
 
-        MaterialDatePicker<Pair<Long, Long>> dateRangePicker =
-                MaterialDatePicker.Builder.dateRangePicker()
-                        .setTitleText("Wähle den Zeitraum")
-                        .setTheme(com.google.android.material.R.style.ThemeOverlay_Material3_MaterialCalendar)
-                        .build();
+        tvMonthName = findViewById(R.id.tvMonthName);
+        gvCalendar = findViewById(R.id.gvCalendar);
+        ImageButton btnPrevMonth = findViewById(R.id.btnPrevMonth);
+        ImageButton btnNextMonth = findViewById(R.id.btnNextMonth);
+        com.google.android.material.button.MaterialButton btnAddNew = findViewById(R.id.btnSavePeriod);
+        com.google.android.material.button.MaterialButton btnBack = findViewById(R.id.btnBackPeriod);
+        RecyclerView rvHistory = findViewById(R.id.rvPeriodHistory);
 
-        btnSelectDateRange.setOnClickListener(v -> dateRangePicker.show(getSupportFragmentManager(), "DATE_RANGE_PICKER"));
+        // Setup History RecyclerView
+        historyAdapter = new PeriodHistoryAdapter();
+        rvHistory.setLayoutManager(new LinearLayoutManager(this));
+        rvHistory.setAdapter(historyAdapter);
 
-        dateRangePicker.addOnPositiveButtonClickListener(selection -> {
-            selectedStartDate = selection.first;
-            SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy", Locale.getDefault());
-            String startDate = sdf.format(new Date(selection.first));
-            String endDate = sdf.format(new Date(selection.second));
-            tvSelectedRange.setText(startDate + " - " + endDate);
+        // Set Double Click Listener for Edit/Delete
+        historyAdapter.setOnItemDoubleClickListener(this::showEditDeleteDialog);
+
+        // Navigation
+        btnPrevMonth.setOnClickListener(v -> {
+            currentDisplayedMonth.add(Calendar.MONTH, -1);
+            updateCalendarUI();
         });
 
-        btnSavePeriod.setOnClickListener(v -> {
-            if (selectedStartDate != -1) {
-                // Speichere den Startzeitpunkt in den SharedPreferences
-                SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
-                prefs.edit().putLong("last_period_start", selectedStartDate).apply();
-                
-                Toast.makeText(this, "Periode gespeichert! ✨", Toast.LENGTH_SHORT).show();
-                finish();
-            } else {
-                Toast.makeText(this, "Bitte wähle zuerst einen Zeitraum aus!", Toast.LENGTH_SHORT).show();
+        btnNextMonth.setOnClickListener(v -> {
+            currentDisplayedMonth.add(Calendar.MONTH, 1);
+            updateCalendarUI();
+        });
+
+        // Add new period using Date Picker
+        btnAddNew.setOnClickListener(v -> showDatePicker(null));
+
+        btnBack.setOnClickListener(v -> finish());
+
+        refreshAll();
+    }
+
+    private void showDatePicker(PeriodEntry existingEntry) {
+        MaterialDatePicker.Builder<Pair<Long, Long>> builder = MaterialDatePicker.Builder.dateRangePicker()
+                .setTitleText(existingEntry == null ? "Zeitraum der Periode wählen" : "Periode bearbeiten")
+                .setTheme(com.google.android.material.R.style.ThemeOverlay_Material3_MaterialCalendar);
+
+        if (existingEntry != null) {
+            builder.setSelection(new Pair<>(existingEntry.startDate, existingEntry.endDate));
+        }
+
+        MaterialDatePicker<Pair<Long, Long>> dateRangePicker = builder.build();
+
+        dateRangePicker.addOnPositiveButtonClickListener(selection -> {
+            if (selection.first != null && selection.second != null) {
+                if (existingEntry == null) {
+                    db.periodDao().insert(new PeriodEntry(selection.first, selection.second));
+                    Toast.makeText(this, "Periode gespeichert! ✨", Toast.LENGTH_SHORT).show();
+                } else {
+                    existingEntry.startDate = selection.first;
+                    existingEntry.endDate = selection.second;
+                    db.periodDao().update(existingEntry);
+                    Toast.makeText(this, "Periode aktualisiert! ✨", Toast.LENGTH_SHORT).show();
+                }
+                refreshAll();
             }
         });
 
-        btnBack.setOnClickListener(v -> finish());
+        dateRangePicker.show(getSupportFragmentManager(), "DATE_RANGE_PICKER");
+    }
+
+    private void showEditDeleteDialog(PeriodEntry entry) {
+        new AlertDialog.Builder(this)
+                .setTitle("Eintrag verwalten")
+                .setMessage("Möchtest du diesen Zeitraum bearbeiten oder löschen?")
+                .setPositiveButton("Bearbeiten", (dialog, which) -> showDatePicker(entry))
+                .setNegativeButton("Löschen", (dialog, which) -> {
+                    db.periodDao().delete(entry);
+                    Toast.makeText(this, "Eintrag gelöscht", Toast.LENGTH_SHORT).show();
+                    refreshAll();
+                })
+                .setNeutralButton("Abbrechen", null)
+                .show();
+    }
+
+    private void refreshAll() {
+        List<PeriodEntry> entries = db.periodDao().getAllEntries();
+        historyAdapter.setEntries(entries);
+        updateCalendarUI();
+    }
+
+    private void updateCalendarUI() {
+        SimpleDateFormat sdf = new SimpleDateFormat("MMMM yyyy", Locale.getDefault());
+        tvMonthName.setText(sdf.format(currentDisplayedMonth.getTime()));
+
+        List<Calendar> days = getCalendarDaysForMonth(currentDisplayedMonth);
+        List<PeriodEntry> entries = db.periodDao().getAllEntries();
+        
+        CalendarAdapter calendarAdapter = new CalendarAdapter(this, days, entries);
+        gvCalendar.setAdapter(calendarAdapter);
+    }
+
+    private List<Calendar> getCalendarDaysForMonth(Calendar month) {
+        List<Calendar> days = new ArrayList<>();
+        Calendar monthCalendar = (Calendar) month.clone();
+        monthCalendar.set(Calendar.DAY_OF_MONTH, 1);
+        
+        int firstDayOfWeek = monthCalendar.get(Calendar.DAY_OF_WEEK) - 2;
+        if (firstDayOfWeek < 0) firstDayOfWeek += 7;
+        
+        for (int i = 0; i < firstDayOfWeek; i++) {
+            days.add(null);
+        }
+
+        int daysInMonth = monthCalendar.getActualMaximum(Calendar.DAY_OF_MONTH);
+        for (int i = 1; i <= daysInMonth; i++) {
+            Calendar day = (Calendar) monthCalendar.clone();
+            day.set(Calendar.DAY_OF_MONTH, i);
+            days.add(day);
+        }
+        return days;
     }
 }

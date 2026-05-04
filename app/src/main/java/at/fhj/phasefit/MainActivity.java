@@ -13,15 +13,19 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 
-import java.util.Calendar;
 import java.util.concurrent.TimeUnit;
+
+import at.fhj.phasefit.database.AppDatabase;
+import at.fhj.phasefit.database.PeriodEntry;
 
 public class MainActivity extends AppCompatActivity {
 
     private TextView tvCurrentPhase, tvPhaseDay, tvEnergyLevel, tvReadiness, tvWorkoutRecommendation;
+    private MaterialToolbar toolbar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,11 +41,19 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // Initialize Views
+        toolbar = findViewById(R.id.toolbar);
         tvCurrentPhase = findViewById(R.id.tvCurrentPhase);
         tvPhaseDay = findViewById(R.id.tvPhaseDay);
         tvEnergyLevel = findViewById(R.id.tvEnergyLevel);
         tvReadiness = findViewById(R.id.tvReadiness);
         tvWorkoutRecommendation = findViewById(R.id.tvWorkoutRecommendation);
+
+        // Personalisierte Begrüßung setzen
+        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
+        String name = prefs.getString("user_name", "User");
+        if (toolbar != null) {
+            toolbar.setTitle("Hallo " + name + " ✨");
+        }
 
         MaterialButton btnLogPeriod = findViewById(R.id.btnLogPeriod);
         MaterialButton btnLogSymptoms = findViewById(R.id.btnLogSymptoms);
@@ -56,7 +68,7 @@ public class MainActivity extends AppCompatActivity {
 
         btnLogPeriod.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, PeriodLogActivity.class)));
         btnLogSymptoms.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, SymptomsActivity.class)));
-        btnLogMood.setOnClickListener(v -> showToast("Stimmungs-Check kommt bald ✨"));
+        btnLogMood.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, MoodActivity.class)));
         btnViewInsights.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, WorkoutActivity.class)));
 
         bottomNav.setOnItemSelectedListener(item -> {
@@ -64,7 +76,7 @@ public class MainActivity extends AppCompatActivity {
             if (id == R.id.nav_home) {
                 return true;
             } else if (id == R.id.nav_log) {
-                startActivity(new Intent(this, SymptomsActivity.class));
+                startActivity(new Intent(this, PeriodLogActivity.class));
                 return true;
             } else if (id == R.id.nav_insights) {
                 startActivity(new Intent(this, WorkoutActivity.class));
@@ -87,15 +99,17 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void calculateAndDisplayPhase() {
-        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
-        long lastPeriodStart = prefs.getLong("last_period_start", -1);
+        // Fetch last period entry from Room Database
+        AppDatabase db = AppDatabase.getInstance(this);
+        PeriodEntry lastEntry = db.periodDao().getLastEntry();
 
-        if (lastPeriodStart == -1) {
+        if (lastEntry == null) {
             updateDashboard("Unbekannt", 0, "Logge Daten", "Warte auf Input", 
                 "Bitte trage deine letzte Periode ein, damit ich deinen Zyklus berechnen kann! ✨");
             return;
         }
 
+        long lastPeriodStart = lastEntry.startDate;
         long diffInMillis = System.currentTimeMillis() - lastPeriodStart;
         long diffInDays = TimeUnit.MILLISECONDS.toDays(diffInMillis);
         

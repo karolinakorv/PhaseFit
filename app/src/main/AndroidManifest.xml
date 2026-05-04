@@ -40,6 +40,11 @@
             android:exported="false"
             android:label="Workouts" />
 
+        <activity
+            android:name=".MoodActivity"
+            android:exported="false"
+            android:label="Stimmung" />
+
     </application>
 
 </manifest>
