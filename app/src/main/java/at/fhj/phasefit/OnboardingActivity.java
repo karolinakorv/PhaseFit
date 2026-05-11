@@ -4,6 +4,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
 import android.widget.Button;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
@@ -29,21 +31,37 @@ public class OnboardingActivity extends AppCompatActivity {
         TextInputEditText etAge = findViewById(R.id.etAge);
         TextInputEditText etHeight = findViewById(R.id.etHeight);
         TextInputEditText etWeight = findViewById(R.id.etWeight);
+        AutoCompleteTextView actvActivity = findViewById(R.id.actvActivity);
         Button btnContinue = findViewById(R.id.btnContinue);
+
+        // Setup Activity Level Dropdown
+        String[] activityLevels = {
+                "Ich mache nie Sport",
+                "1-2 mal pro Woche",
+                "3-4 mal pro Woche",
+                "5-6 mal pro Woche",
+                "Jeden Tag"
+        };
+        
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, 
+                android.R.layout.simple_dropdown_item_1line, activityLevels);
+        actvActivity.setAdapter(adapter);
 
         btnContinue.setOnClickListener(v -> {
             String name = etName.getText().toString().trim();
             String age = etAge.getText().toString().trim();
             String height = etHeight.getText().toString().trim();
             String weight = etWeight.getText().toString().trim();
+            String activity = actvActivity.getText().toString().trim();
 
-            if (!name.isEmpty() && !age.isEmpty() && !height.isEmpty() && !weight.isEmpty()) {
+            if (!name.isEmpty() && !age.isEmpty() && !height.isEmpty() && !weight.isEmpty() && !activity.isEmpty()) {
                 // Save values
                 SharedPreferences.Editor editor = prefs.edit();
                 editor.putString("user_name", name);
                 editor.putString("user_age", age);
                 editor.putString("user_height", height);
                 editor.putString("user_weight", weight);
+                editor.putString("user_activity_level", activity);
                 editor.putBoolean("onboarding_complete", true);
                 editor.apply();
 
