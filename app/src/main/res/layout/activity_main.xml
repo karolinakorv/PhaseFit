@@ -210,7 +210,7 @@
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    android:text="🩸 Periode"
+                    android:text="Periode"
                     app:cornerRadius="12dp" />
 
                 <com.google.android.material.button.MaterialButton
@@ -220,7 +220,7 @@
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    android:text="📝 Symptome"
+                    android:text="Symptome"
                     app:cornerRadius="12dp" />
 
                 <com.google.android.material.button.MaterialButton
@@ -230,7 +230,7 @@
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    android:text="😊 Stimmung"
+                    android:text="Stimmung"
                     app:cornerRadius="12dp" />
 
                 <com.google.android.material.button.MaterialButton
@@ -240,7 +240,7 @@
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
                     android:layout_margin="4dp"
-                    android:text="📊 Insights"
+                    android:text="Workouts"
                     app:cornerRadius="12dp" />
             </GridLayout>
 
@@ -255,6 +255,7 @@
         android:background="@color/white"
         app:itemIconTint="@color/soft_pink"
         app:itemTextColor="@color/pastel_lavender"
+        app:labelVisibilityMode="labeled"
         app:menu="@menu/bottom_nav_menu" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

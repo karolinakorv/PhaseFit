@@ -4,10 +4,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -41,24 +44,20 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // Initialize Views
-        toolbar = findViewById(R.id.toolbar);
-        tvCurrentPhase = findViewById(R.id.tvCurrentPhase);
-        tvPhaseDay = findViewById(R.id.tvPhaseDay);
-        tvEnergyLevel = findViewById(R.id.tvEnergyLevel);
-        tvReadiness = findViewById(R.id.tvReadiness);
-        tvWorkoutRecommendation = findViewById(R.id.tvWorkoutRecommendation);
+        initViews();
+        setSupportActionBar(toolbar);
 
-        // Personalisierte Begrüßung setzen
+        // Personalisierte Begrüßung setzen (ohne Emojis)
         SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
         String name = prefs.getString("user_name", "User");
-        if (toolbar != null) {
-            toolbar.setTitle("Hallo " + name + " ✨");
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setTitle("Hallo " + name);
         }
 
         MaterialButton btnLogPeriod = findViewById(R.id.btnLogPeriod);
         MaterialButton btnLogSymptoms = findViewById(R.id.btnLogSymptoms);
         MaterialButton btnLogMood = findViewById(R.id.btnLogMood);
-        MaterialButton btnViewInsights = findViewById(R.id.btnViewInsights);
+        MaterialButton btnViewWorkouts = findViewById(R.id.btnViewInsights);
         
         findViewById(R.id.tvWorkoutRecommendation).setOnClickListener(v -> {
             startActivity(new Intent(MainActivity.this, WorkoutActivity.class));
@@ -69,7 +68,7 @@ public class MainActivity extends AppCompatActivity {
         btnLogPeriod.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, PeriodLogActivity.class)));
         btnLogSymptoms.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, SymptomsActivity.class)));
         btnLogMood.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, MoodActivity.class)));
-        btnViewInsights.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, WorkoutActivity.class)));
+        btnViewWorkouts.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, WorkoutActivity.class)));
 
         bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
@@ -78,7 +77,7 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.nav_log) {
                 startActivity(new Intent(this, PeriodLogActivity.class));
                 return true;
-            } else if (id == R.id.nav_insights) {
+            } else if (id == R.id.nav_workouts) {
                 startActivity(new Intent(this, WorkoutActivity.class));
                 return true;
             } else if (id == R.id.nav_settings) {
@@ -91,21 +90,50 @@ public class MainActivity extends AppCompatActivity {
         calculateAndDisplayPhase();
     }
 
+    private void initViews() {
+        toolbar = findViewById(R.id.toolbar);
+        tvCurrentPhase = findViewById(R.id.tvCurrentPhase);
+        tvPhaseDay = findViewById(R.id.tvPhaseDay);
+        tvEnergyLevel = findViewById(R.id.tvEnergyLevel);
+        tvReadiness = findViewById(R.id.tvReadiness);
+        tvWorkoutRecommendation = findViewById(R.id.tvWorkoutRecommendation);
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.main_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.action_logout) {
+            logout();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void logout() {
+        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
+        prefs.edit().clear().apply();
+        startActivity(new Intent(this, OnboardingActivity.class));
+        finish();
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
-        // Update whenever we come back to the app
         calculateAndDisplayPhase();
     }
 
     private void calculateAndDisplayPhase() {
-        // Fetch last period entry from Room Database
         AppDatabase db = AppDatabase.getInstance(this);
         PeriodEntry lastEntry = db.periodDao().getLastEntry();
 
         if (lastEntry == null) {
             updateDashboard("Unbekannt", 0, "Logge Daten", "Warte auf Input", 
-                "Bitte trage deine letzte Periode ein, damit ich deinen Zyklus berechnen kann! ✨");
+                "Bitte trage deine letzte Periode ein, damit ich deinen Zyklus berechnen kann!");
             return;
         }
 
@@ -113,7 +141,6 @@ public class MainActivity extends AppCompatActivity {
         long diffInMillis = System.currentTimeMillis() - lastPeriodStart;
         long diffInDays = TimeUnit.MILLISECONDS.toDays(diffInMillis);
         
-        // Cycle day (1-based, assuming 28 day average for now)
         int cycleDay = (int) (diffInDays % 28) + 1;
 
         String phase;
@@ -123,22 +150,22 @@ public class MainActivity extends AppCompatActivity {
 
         if (cycleDay <= 5) {
             phase = "Menstruation";
-            energy = "Niedrig ☁️";
+            energy = "Niedrig";
             readiness = "Sanftes Training";
             recommendation = "Dein Körper reinigt sich. Gönn dir Ruhe oder sanftes Yoga.";
         } else if (cycleDay <= 13) {
             phase = "Follikelphase";
-            energy = "Steigend 📈";
+            energy = "Steigend";
             readiness = "Bereit für Action";
             recommendation = "Dein Östrogen steigt! Perfekt für Krafttraining oder neue Projekte.";
         } else if (cycleDay == 14) {
             phase = "Ovulation";
-            energy = "Maximum 🔥";
+            energy = "Maximum";
             readiness = "High Performance";
             recommendation = "Du bist am leistungsfähigsten. Zeit für Sprints oder HIIT!";
         } else {
             phase = "Lutealphase";
-            energy = "Abnehmend 🌙";
+            energy = "Abnehmend";
             readiness = "Moderates Training";
             recommendation = "Zeit für Ausdauer oder Pilates. Hör auf dein Bauchgefühl.";
         }
