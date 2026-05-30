@@ -38,7 +38,6 @@
             android:columnCount="3"
             android:alignmentMode="alignMargins">
 
-            <!-- Emojis will be handled in Activity for selection logic -->
             <LinearLayout
                 android:id="@+id/moodHappy"
                 android:layout_width="0dp"
@@ -47,20 +46,23 @@
                 android:orientation="vertical"
                 android:gravity="center"
                 android:padding="16dp"
+                android:layout_margin="4dp"
                 android:background="@drawable/mood_selector_bg"
                 android:clickable="true"
-                android:focusable="true">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="😊"
-                    android:textSize="40sp" />
+                android:focusable="true"
+                android:tag="😊">
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/mood_happy_pink" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Glücklich"
-                    android:textColor="@color/pastel_lavender"
-                    android:textSize="12sp" />
+                    android:textColor="@color/soft_pink"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="4dp" />
             </LinearLayout>
 
             <LinearLayout
@@ -71,20 +73,23 @@
                 android:orientation="vertical"
                 android:gravity="center"
                 android:padding="16dp"
+                android:layout_margin="4dp"
                 android:background="@drawable/mood_selector_bg"
                 android:clickable="true"
-                android:focusable="true">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="😐"
-                    android:textSize="40sp" />
+                android:focusable="true"
+                android:tag="😐">
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/mood_neutral_pink" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Neutral"
-                    android:textColor="@color/pastel_lavender"
-                    android:textSize="12sp" />
+                    android:textColor="@color/soft_pink"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="4dp" />
             </LinearLayout>
 
             <LinearLayout
@@ -95,20 +100,23 @@
                 android:orientation="vertical"
                 android:gravity="center"
                 android:padding="16dp"
+                android:layout_margin="4dp"
                 android:background="@drawable/mood_selector_bg"
                 android:clickable="true"
-                android:focusable="true">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="😢"
-                    android:textSize="40sp" />
+                android:focusable="true"
+                android:tag="😢">
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/mood_sad_pink" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Traurig"
-                    android:textColor="@color/pastel_lavender"
-                    android:textSize="12sp" />
+                    android:textColor="@color/soft_pink"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="4dp" />
             </LinearLayout>
 
             <LinearLayout
@@ -119,21 +127,23 @@
                 android:orientation="vertical"
                 android:gravity="center"
                 android:padding="16dp"
-                android:layout_marginTop="16dp"
+                android:layout_margin="4dp"
                 android:background="@drawable/mood_selector_bg"
                 android:clickable="true"
-                android:focusable="true">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="😠"
-                    android:textSize="40sp" />
+                android:focusable="true"
+                android:tag="😠">
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/mood_angry_pink" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Gereizt"
-                    android:textColor="@color/pastel_lavender"
-                    android:textSize="12sp" />
+                    android:textColor="@color/soft_pink"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="4dp" />
             </LinearLayout>
 
             <LinearLayout
@@ -144,21 +154,23 @@
                 android:orientation="vertical"
                 android:gravity="center"
                 android:padding="16dp"
-                android:layout_marginTop="16dp"
+                android:layout_margin="4dp"
                 android:background="@drawable/mood_selector_bg"
                 android:clickable="true"
-                android:focusable="true">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="😴"
-                    android:textSize="40sp" />
+                android:focusable="true"
+                android:tag="😴">
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/mood_tired_pink" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Müde"
-                    android:textColor="@color/pastel_lavender"
-                    android:textSize="12sp" />
+                    android:textColor="@color/soft_pink"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="4dp" />
             </LinearLayout>
 
             <LinearLayout
@@ -169,21 +181,23 @@
                 android:orientation="vertical"
                 android:gravity="center"
                 android:padding="16dp"
-                android:layout_marginTop="16dp"
+                android:layout_margin="4dp"
                 android:background="@drawable/mood_selector_bg"
                 android:clickable="true"
-                android:focusable="true">
+                android:focusable="true"
+                android:tag="😭">
+                <ImageView
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/mood_crying_pink" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="🥰"
-                    android:textSize="40sp" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Geliebt"
-                    android:textColor="@color/pastel_lavender"
-                    android:textSize="12sp" />
+                    android:text="Weinend"
+                    android:textColor="@color/soft_pink"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="4dp" />
             </LinearLayout>
 
         </GridLayout>

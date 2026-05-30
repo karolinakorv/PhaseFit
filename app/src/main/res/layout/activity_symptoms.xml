@@ -21,13 +21,58 @@
         app:layout_constraintTop_toBottomOf="@id/toolbarSymptoms"
         app:layout_constraintBottom_toTopOf="@id/bottomButtonsContainer">
 
-        <com.google.android.material.chip.ChipGroup
-            android:id="@+id/cgSymptomsList"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:chipSpacingVertical="8dp">
-            <!-- Chips will be added dynamically -->
-        </com.google.android.material.chip.ChipGroup>
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Schmerzenlevel: 1-10"
+                android:textColor="@color/soft_pink"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="(Zieh den Kreis in die Richtung der Zahl)"
+                android:textColor="@color/pastel_lavender"
+                android:textSize="12sp"
+                android:layout_marginBottom="8dp" />
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/sliderPainMain"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:valueFrom="0"
+                android:valueTo="10"
+                android:stepSize="1"
+                android:value="0"
+                app:thumbColor="@color/soft_pink"
+                app:trackColorActive="@color/baby_pink"
+                app:trackColorInactive="@color/background_white" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Symptome auswählen"
+                android:textColor="@color/soft_pink"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="16dp" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/cgSymptomsList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:chipSpacingVertical="8dp">
+                <!-- Chips will be added dynamically -->
+            </com.google.android.material.chip.ChipGroup>
+        </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
     <LinearLayout

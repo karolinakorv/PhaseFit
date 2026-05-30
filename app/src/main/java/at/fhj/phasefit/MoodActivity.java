@@ -39,13 +39,14 @@ public class MoodActivity extends AppCompatActivity {
                 v.setSelected(true);
                 selectedMoodView = v;
                 
-                // Extract emoji and name from children
+                selectedMoodEmoji = v.getTag() != null ? v.getTag().toString() : "";
+
                 LinearLayout layout = (LinearLayout) v;
-                TextView emojiTv = (TextView) layout.getChildAt(0);
-                TextView nameTv = (TextView) layout.getChildAt(1);
+                View secondChild = layout.getChildAt(1);
                 
-                selectedMoodEmoji = emojiTv.getText().toString();
-                selectedMoodName = nameTv.getText().toString();
+                if (secondChild instanceof TextView) {
+                    selectedMoodName = ((TextView) secondChild).getText().toString();
+                }
             });
         }
     }

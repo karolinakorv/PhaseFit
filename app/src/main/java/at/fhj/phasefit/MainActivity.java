@@ -20,14 +20,16 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import at.fhj.phasefit.database.AppDatabase;
+import at.fhj.phasefit.database.MoodEntry;
 import at.fhj.phasefit.database.PeriodEntry;
 
 public class MainActivity extends AppCompatActivity {
 
-    private TextView tvCurrentPhase, tvPhaseDay, tvEnergyLevel, tvReadiness, tvWorkoutRecommendation;
+    private TextView tvCurrentPhase, tvPhaseDay, tvEnergyLevel, tvReadiness, tvWorkoutRecommendation, tvBestWorkout;
     private MaterialToolbar toolbar;
 
     @Override
@@ -36,54 +38,35 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        // Handle Edge-to-Edge
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        // Initialize Views
         initViews();
         setSupportActionBar(toolbar);
 
-        // Personalisierte Begrüßung setzen (ohne Emojis)
         SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
         String name = prefs.getString("user_name", "User");
         if (getSupportActionBar() != null) {
             getSupportActionBar().setTitle("Hallo " + name);
         }
 
-        MaterialButton btnLogPeriod = findViewById(R.id.btnLogPeriod);
-        MaterialButton btnLogSymptoms = findViewById(R.id.btnLogSymptoms);
-        MaterialButton btnLogMood = findViewById(R.id.btnLogMood);
-        MaterialButton btnViewWorkouts = findViewById(R.id.btnViewInsights);
+        findViewById(R.id.btnLogPeriod).setOnClickListener(v -> startActivity(new Intent(this, PeriodLogActivity.class)));
+        findViewById(R.id.btnLogSymptoms).setOnClickListener(v -> startActivity(new Intent(this, SymptomsActivity.class)));
+        findViewById(R.id.btnLogMood).setOnClickListener(v -> startActivity(new Intent(this, MoodActivity.class)));
+        findViewById(R.id.btnViewInsights).setOnClickListener(v -> startActivity(new Intent(this, WorkoutActivity.class)));
         
-        findViewById(R.id.tvWorkoutRecommendation).setOnClickListener(v -> {
-            startActivity(new Intent(MainActivity.this, WorkoutActivity.class));
-        });
+        findViewById(R.id.tvWorkoutRecommendation).setOnClickListener(v -> startActivity(new Intent(this, WorkoutActivity.class)));
 
         BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
-
-        btnLogPeriod.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, PeriodLogActivity.class)));
-        btnLogSymptoms.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, SymptomsActivity.class)));
-        btnLogMood.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, MoodActivity.class)));
-        btnViewWorkouts.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, WorkoutActivity.class)));
-
         bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
-            if (id == R.id.nav_home) {
-                return true;
-            } else if (id == R.id.nav_log) {
-                startActivity(new Intent(this, PeriodLogActivity.class));
-                return true;
-            } else if (id == R.id.nav_workouts) {
-                startActivity(new Intent(this, WorkoutActivity.class));
-                return true;
-            } else if (id == R.id.nav_settings) {
-                showToast("Profil-Einstellungen");
-                return true;
-            }
+            if (id == R.id.nav_home) return true;
+            if (id == R.id.nav_log) { startActivity(new Intent(this, PeriodLogActivity.class)); return true; }
+            if (id == R.id.nav_workouts) { startActivity(new Intent(this, WorkoutActivity.class)); return true; }
+            if (id == R.id.nav_settings) { showToast("Profil-Einstellungen"); return true; }
             return false;
         });
 
@@ -97,6 +80,7 @@ public class MainActivity extends AppCompatActivity {
         tvEnergyLevel = findViewById(R.id.tvEnergyLevel);
         tvReadiness = findViewById(R.id.tvReadiness);
         tvWorkoutRecommendation = findViewById(R.id.tvWorkoutRecommendation);
+        tvBestWorkout = findViewById(R.id.tvBestWorkout);
     }
 
     @Override
@@ -130,58 +114,64 @@ public class MainActivity extends AppCompatActivity {
     private void calculateAndDisplayPhase() {
         AppDatabase db = AppDatabase.getInstance(this);
         PeriodEntry lastEntry = db.periodDao().getLastEntry();
+        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
+        
+        // Load pain and last mood
+        int painLevel = prefs.getInt("current_pain_level", 0);
+        List<MoodEntry> moods = db.moodDao().getAllEntries();
+        String lastMood = moods.isEmpty() ? "" : moods.get(0).moodName;
 
         if (lastEntry == null) {
             updateDashboard("Unbekannt", 0, "Logge Daten", "Warte auf Input", 
-                "Bitte trage deine letzte Periode ein, damit ich deinen Zyklus berechnen kann!");
+                "Bitte trage deine letzte Periode ein, damit ich deinen Zyklus berechnen kann!", "N/A");
             return;
         }
 
         long lastPeriodStart = lastEntry.startDate;
         long diffInMillis = System.currentTimeMillis() - lastPeriodStart;
         long diffInDays = TimeUnit.MILLISECONDS.toDays(diffInMillis);
-        
         int cycleDay = (int) (diffInDays % 28) + 1;
 
-        String phase;
-        String energy;
-        String readiness;
-        String recommendation;
+        String phase, energy, readiness, recommendation, bestWorkout;
 
+        // Default Phase Logic
         if (cycleDay <= 5) {
-            phase = "Menstruation";
-            energy = "Niedrig";
-            readiness = "Sanftes Training";
+            phase = "Menstruation"; energy = "Niedrig"; readiness = "Sanftes Training";
             recommendation = "Dein Körper reinigt sich. Gönn dir Ruhe oder sanftes Yoga.";
+            bestWorkout = "Yoga & Stretching";
         } else if (cycleDay <= 13) {
-            phase = "Follikelphase";
-            energy = "Steigend";
-            readiness = "Bereit für Action";
-            recommendation = "Dein Östrogen steigt! Perfekt für Krafttraining oder neue Projekte.";
+            phase = "Follikelphase"; energy = "Steigend"; readiness = "Action-Ready";
+            recommendation = "Dein Östrogen steigt! Perfekt für Krafttraining.";
+            bestWorkout = "Krafttraining & HIIT";
         } else if (cycleDay == 14) {
-            phase = "Ovulation";
-            energy = "Maximum";
-            readiness = "High Performance";
-            recommendation = "Du bist am leistungsfähigsten. Zeit für Sprints oder HIIT!";
+            phase = "Ovulation"; energy = "Maximum"; readiness = "High Performance";
+            recommendation = "Du bist am leistungsfähigsten. Zeit für Sprints!";
+            bestWorkout = "Sprints & Kraftsport";
         } else {
-            phase = "Lutealphase";
-            energy = "Abnehmend";
-            readiness = "Moderates Training";
-            recommendation = "Zeit für Ausdauer oder Pilates. Hör auf dein Bauchgefühl.";
+            phase = "Lutealphase"; energy = "Abnehmend"; readiness = "Moderates Training";
+            recommendation = "Hör auf dein Bauchgefühl. Zeit für Pilates.";
+            bestWorkout = "Pilates & Flow-Yoga";
         }
 
-        updateDashboard(phase, cycleDay, energy, readiness, recommendation);
+        // Logic Override for Mood and Pain
+        if (painLevel > 5) {
+            readiness = "Erholung";
+            recommendation = "Schmerzlevel " + painLevel + "/10: Heute bitte relaxen. Dein Körper braucht Ruhe. Ein gemütlicher Spaziergang ist okay, aber kein hartes Workout!";
+        } else if (lastMood.equalsIgnoreCase("Müde")) {
+            readiness = "Regeneration";
+            recommendation = "Du fühlst dich müde. Mach heute nur einen gemütlichen Spaziergang und entspann dich.";
+        }
+
+        updateDashboard(phase, cycleDay, energy, readiness, recommendation, bestWorkout);
     }
 
-    private void updateDashboard(String phase, int day, String energy, String readiness, String recommendation) {
+    private void updateDashboard(String phase, int day, String energy, String readiness, String recommendation, String bestWorkout) {
         if (tvCurrentPhase != null) tvCurrentPhase.setText(phase);
-        if (tvPhaseDay != null) {
-            if (day > 0) tvPhaseDay.setText("Tag " + day + " von 28");
-            else tvPhaseDay.setText("Keine Daten");
-        }
+        if (tvPhaseDay != null) tvPhaseDay.setText(day > 0 ? "Tag " + day + " von 28" : "Keine Daten");
         if (tvEnergyLevel != null) tvEnergyLevel.setText(energy);
         if (tvReadiness != null) tvReadiness.setText(readiness);
         if (tvWorkoutRecommendation != null) tvWorkoutRecommendation.setText(recommendation);
+        if (tvBestWorkout != null) tvBestWorkout.setText(bestWorkout);
     }
 
     private void showToast(String message) {
