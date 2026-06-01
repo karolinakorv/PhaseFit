@@ -11,6 +11,9 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.textfield.TextInputEditText;
 
+import at.fhj.phasefit.database.AppDatabase;
+import at.fhj.phasefit.database.UserEntry;
+
 public class OnboardingActivity extends AppCompatActivity {
 
     @Override
@@ -49,24 +52,33 @@ public class OnboardingActivity extends AppCompatActivity {
 
         btnContinue.setOnClickListener(v -> {
             String name = etName.getText().toString().trim();
-            String age = etAge.getText().toString().trim();
-            String height = etHeight.getText().toString().trim();
-            String weight = etWeight.getText().toString().trim();
+            String ageStr = etAge.getText().toString().trim();
+            String heightStr = etHeight.getText().toString().trim();
+            String weightStr = etWeight.getText().toString().trim();
             String activity = actvActivity.getText().toString().trim();
 
-            if (!name.isEmpty() && !age.isEmpty() && !height.isEmpty() && !weight.isEmpty() && !activity.isEmpty()) {
-                // Save values
-                SharedPreferences.Editor editor = prefs.edit();
-                editor.putString("user_name", name);
-                editor.putString("user_age", age);
-                editor.putString("user_height", height);
-                editor.putString("user_weight", weight);
-                editor.putString("user_activity_level", activity);
-                editor.putBoolean("onboarding_complete", true);
-                editor.apply();
+            if (!name.isEmpty() && !ageStr.isEmpty() && !heightStr.isEmpty() && !weightStr.isEmpty() && !activity.isEmpty()) {
+                
+                try {
+                    int age = Integer.parseInt(ageStr);
+                    float height = Float.parseFloat(heightStr);
+                    float weight = Float.parseFloat(weightStr);
 
-                startActivity(new Intent(OnboardingActivity.this, MainActivity.class));
-                finish();
+                    // Save to Room Database
+                    AppDatabase db = AppDatabase.getInstance(this);
+                    UserEntry user = new UserEntry(name, age, height, weight, activity);
+                    db.userDao().insertOrUpdate(user);
+
+                    // Mark onboarding complete in SharedPreferences (still useful for quick check)
+                    SharedPreferences.Editor editor = prefs.edit();
+                    editor.putBoolean("onboarding_complete", true);
+                    editor.apply();
+
+                    startActivity(new Intent(OnboardingActivity.this, MainActivity.class));
+                    finish();
+                } catch (NumberFormatException e) {
+                    Toast.makeText(this, "Bitte gib gültige Zahlen ein!", Toast.LENGTH_SHORT).show();
+                }
             } else {
                 Toast.makeText(this, "Bitte fülle alle Felder aus!", Toast.LENGTH_SHORT).show();
             }

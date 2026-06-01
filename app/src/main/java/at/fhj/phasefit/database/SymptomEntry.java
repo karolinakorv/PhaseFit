@@ -10,9 +10,11 @@ public class SymptomEntry {
     
     public long date;
     public String symptomName;
+    public int painLevel;
 
-    public SymptomEntry(long date, String symptomName) {
+    public SymptomEntry(long date, String symptomName, int painLevel) {
         this.date = date;
         this.symptomName = symptomName;
+        this.painLevel = painLevel;
     }
 }

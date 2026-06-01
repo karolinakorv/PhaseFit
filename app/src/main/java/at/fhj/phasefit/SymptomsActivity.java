@@ -36,9 +36,9 @@ public class SymptomsActivity extends AppCompatActivity {
         Button btnBack = findViewById(R.id.btnBackSymptoms);
         Slider sliderPain = findViewById(R.id.sliderPainMain);
 
-        // Load existing pain level if any
-        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
-        currentPainLevel = prefs.getInt("current_pain_level", 0);
+        // Load existing pain level from Database
+        AppDatabase db = AppDatabase.getInstance(this);
+        currentPainLevel = db.symptomDao().getLatestPainLevel();
         sliderPain.setValue(currentPainLevel);
 
         sliderPain.addOnChangeListener((slider, value, fromUser) -> {
@@ -68,10 +68,8 @@ public class SymptomsActivity extends AppCompatActivity {
             chip.setChipStrokeColorResource(R.color.baby_pink);
             chip.setChipStrokeWidth(2f);
             
-            // Trigger pain slider for specific symptoms
             chip.setOnCheckedChangeListener((buttonView, isChecked) -> {
                 if (isChecked && (symptom.equals("Schmerzen") || symptom.equals("Krämpfe") || symptom.equals("Rückenschmerzen"))) {
-                    // We could highlight the slider or just keep the current implementation
                     Toast.makeText(this, "Bitte gib oben dein Schmerzlevel an", Toast.LENGTH_SHORT).show();
                 }
             });
@@ -80,24 +78,25 @@ public class SymptomsActivity extends AppCompatActivity {
         }
 
         btnSaveSymptoms.setOnClickListener(v -> {
-            AppDatabase db = AppDatabase.getInstance(this);
             long now = System.currentTimeMillis();
             
-            // Save pain level to SharedPreferences
-            getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE)
-                    .edit().putInt("current_pain_level", currentPainLevel).apply();
-
             int count = 0;
             for (int i = 0; i < cgSymptomsList.getChildCount(); i++) {
                 Chip chip = (Chip) cgSymptomsList.getChildAt(i);
                 if (chip.isChecked()) {
-                    db.symptomDao().insert(new SymptomEntry(now, chip.getText().toString()));
+                    db.symptomDao().insert(new SymptomEntry(now, chip.getText().toString(), currentPainLevel));
                     count++;
                 }
             }
 
-            if (count > 0 || currentPainLevel > 0) {
-                Toast.makeText(this, "Daten gespeichert! 🌸", Toast.LENGTH_SHORT).show();
+            // If no chip is selected but pain level is set, save a generic entry
+            if (count == 0 && currentPainLevel > 0) {
+                db.symptomDao().insert(new SymptomEntry(now, "Generelles Unwohlsein", currentPainLevel));
+                count++;
+            }
+
+            if (count > 0) {
+                Toast.makeText(this, "Daten in Room gespeichert! 🌸", Toast.LENGTH_SHORT).show();
                 finish();
             } else {
                 Toast.makeText(this, "Bitte wähle etwas aus!", Toast.LENGTH_SHORT).show();

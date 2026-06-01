@@ -12,4 +12,7 @@ public interface SymptomDao {
 
     @Query("SELECT * FROM symptom_entries ORDER BY date DESC")
     List<SymptomEntry> getAllEntries();
+
+    @Query("SELECT painLevel FROM symptom_entries ORDER BY date DESC LIMIT 1")
+    int getLatestPainLevel();
 }

@@ -58,10 +58,12 @@ public class WorkoutActivity extends AppCompatActivity {
     }
 
     private void loadMoodAndPain() {
-        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
-        painLevel = prefs.getInt("current_pain_level", 0);
-        
         AppDatabase db = AppDatabase.getInstance(this);
+        
+        // Load latest pain level from Room
+        painLevel = db.symptomDao().getLatestPainLevel();
+        
+        // Load latest mood from Room
         List<MoodEntry> moods = db.moodDao().getAllEntries();
         if (!moods.isEmpty()) {
             lastMood = moods.get(0).moodName;

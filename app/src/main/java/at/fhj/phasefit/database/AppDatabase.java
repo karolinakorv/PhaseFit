@@ -5,13 +5,14 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
-@Database(entities = {PeriodEntry.class, SymptomEntry.class, MoodEntry.class}, version = 3)
+@Database(entities = {PeriodEntry.class, SymptomEntry.class, MoodEntry.class, UserEntry.class}, version = 5)
 public abstract class AppDatabase extends RoomDatabase {
     private static AppDatabase instance;
 
     public abstract PeriodDao periodDao();
     public abstract SymptomDao symptomDao();
     public abstract MoodDao moodDao();
+    public abstract UserDao userDao();
 
     public static synchronized AppDatabase getInstance(Context context) {
         if (instance == null) {
