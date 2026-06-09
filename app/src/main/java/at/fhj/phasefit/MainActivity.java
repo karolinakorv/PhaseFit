@@ -100,7 +100,8 @@ public class MainActivity extends AppCompatActivity {
 
     private void logout() {
         SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
-        prefs.edit().clear().apply();
+        // We only reset the onboarding status but keep the user data for comparison in OnboardingActivity
+        prefs.edit().putBoolean("onboarding_complete", false).apply();
         startActivity(new Intent(this, OnboardingActivity.class));
         finish();
     }

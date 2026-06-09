@@ -50,6 +50,13 @@ public class OnboardingActivity extends AppCompatActivity {
                 android.R.layout.simple_dropdown_item_1line, activityLevels);
         actvActivity.setAdapter(adapter);
 
+        // Pre-fill fields if data exists (e.g. after logout)
+        etName.setText(prefs.getString("user_name", ""));
+        etAge.setText(prefs.getString("user_age", ""));
+        etHeight.setText(prefs.getString("user_height", ""));
+        etWeight.setText(prefs.getString("user_weight", ""));
+        actvActivity.setText(prefs.getString("user_activity_level", ""), false);
+
         btnContinue.setOnClickListener(v -> {
             String name = etName.getText().toString().trim();
             String ageStr = etAge.getText().toString().trim();
@@ -58,19 +65,44 @@ public class OnboardingActivity extends AppCompatActivity {
             String activity = actvActivity.getText().toString().trim();
 
             if (!name.isEmpty() && !ageStr.isEmpty() && !heightStr.isEmpty() && !weightStr.isEmpty() && !activity.isEmpty()) {
-                
                 try {
                     int age = Integer.parseInt(ageStr);
                     float height = Float.parseFloat(heightStr);
                     float weight = Float.parseFloat(weightStr);
+
+                    // Check if user changed
+                    String oldName = prefs.getString("user_name", "");
+                    String oldAge = prefs.getString("user_age", "");
+                    String oldHeight = prefs.getString("user_height", "");
+                    String oldWeight = prefs.getString("user_weight", "");
+                    String oldActivity = prefs.getString("user_activity_level", "");
+
+                    boolean dataChanged = !name.equalsIgnoreCase(oldName) ||
+                                         !ageStr.equals(oldAge) ||
+                                         !heightStr.equals(oldHeight) ||
+                                         !weightStr.equals(oldWeight) ||
+                                         !activity.equals(oldActivity);
+
+                    if (dataChanged && !oldName.isEmpty()) {
+                        // Delete old data from database because it's a new/different user
+                        new Thread(() -> {
+                            AppDatabase.getInstance(OnboardingActivity.this).clearAllTables();
+                        }).start();
+                        Toast.makeText(this, "Neuer Benutzer erkannt. Alte Daten gelöscht.", Toast.LENGTH_SHORT).show();
+                    }
 
                     // Save to Room Database
                     AppDatabase db = AppDatabase.getInstance(this);
                     UserEntry user = new UserEntry(name, age, height, weight, activity);
                     db.userDao().insertOrUpdate(user);
 
-                    // Mark onboarding complete in SharedPreferences (still useful for quick check)
+                    // Save new values to SharedPreferences
                     SharedPreferences.Editor editor = prefs.edit();
+                    editor.putString("user_name", name);
+                    editor.putString("user_age", ageStr);
+                    editor.putString("user_height", heightStr);
+                    editor.putString("user_weight", weightStr);
+                    editor.putString("user_activity_level", activity);
                     editor.putBoolean("onboarding_complete", true);
                     editor.apply();
 
