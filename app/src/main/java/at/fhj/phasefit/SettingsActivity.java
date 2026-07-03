@@ -8,7 +8,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
-import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.health.connect.client.PermissionController;
 
 import com.google.android.material.appbar.MaterialToolbar;
@@ -17,13 +17,16 @@ import com.google.android.material.button.MaterialButton;
 import java.util.Locale;
 import java.util.Set;
 
-public class SettingsActivity extends AppCompatActivity {
+public class SettingsActivity extends BaseActivity {
 
     private TextView tvSettingsName, tvSettingsAge, tvSettingsHeight, tvSettingsWeight, tvSettingsActivity;
     private TextView tvFitbitStatus;
     private MaterialButton btnSyncFitbit, btnEditProfile;
     private MaterialToolbar toolbar;
     private HealthConnectManager healthConnectManager;
+
+    private androidx.appcompat.widget.SwitchCompat switchDarkMode;
+    private MaterialButton btnLangDe, btnLangEn;
 
     private final ActivityResultLauncher<Set<String>> requestPermissionLauncher =
             registerForActivityResult(
@@ -32,7 +35,10 @@ public class SettingsActivity extends AppCompatActivity {
                         if (grantedPermissions.containsAll(HealthConnectManager.getRequiredPermissions())) {
                             syncFitbitData();
                         } else {
-                            Toast.makeText(this, "Health Connect Berechtigungen verweigert.", Toast.LENGTH_SHORT).show();
+                            SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
+                            String lang = prefs.getString("app_language", "de");
+                            String errorMsg = lang.equals("en") ? "Health Connect permissions denied." : "Health Connect Berechtigungen verweigert.";
+                            Toast.makeText(this, errorMsg, Toast.LENGTH_SHORT).show();
                         }
                     }
             );
@@ -47,11 +53,22 @@ public class SettingsActivity extends AppCompatActivity {
         toolbar.setNavigationOnClickListener(v -> finish());
 
         SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
-        tvSettingsName.setText(prefs.getString("user_name", "-"));
-        tvSettingsAge.setText(prefs.getString("user_age", "-") + " Jahre");
-        tvSettingsHeight.setText(prefs.getString("user_height", "-") + " cm");
-        tvSettingsWeight.setText(prefs.getString("user_weight", "-") + " kg");
-        tvSettingsActivity.setText(prefs.getString("user_activity_level", "-"));
+        
+        // Load and format profile strings dynamically
+        String name = prefs.getString("user_name", "-");
+        String age = prefs.getString("user_age", "-");
+        String height = prefs.getString("user_height", "-");
+        String weight = prefs.getString("user_weight", "-");
+        String activityLevel = prefs.getString("user_activity_level", "-");
+
+        String lang = prefs.getString("app_language", "de");
+        boolean isEn = lang.equals("en");
+
+        tvSettingsName.setText(name);
+        tvSettingsAge.setText(age + (isEn ? " years" : " Jahre"));
+        tvSettingsHeight.setText(height + " cm");
+        tvSettingsWeight.setText(weight + " kg");
+        tvSettingsActivity.setText(activityLevel);
 
         displayFitbitStatus();
 
@@ -64,7 +81,8 @@ public class SettingsActivity extends AppCompatActivity {
         healthConnectManager = new HealthConnectManager();
         btnSyncFitbit.setOnClickListener(v -> {
             if (!HealthConnectManager.isHealthConnectAvailable(this)) {
-                Toast.makeText(this, "Health Connect ist auf diesem Gerät nicht verfügbar.", Toast.LENGTH_SHORT).show();
+                String hcErr = isEn ? "Health Connect is not available on this device." : "Health Connect ist auf diesem Gerät nicht verfügbar.";
+                Toast.makeText(this, hcErr, Toast.LENGTH_SHORT).show();
                 return;
             }
             healthConnectManager.hasAllPermissions(this, granted -> {
@@ -74,6 +92,36 @@ public class SettingsActivity extends AppCompatActivity {
                     requestPermissionLauncher.launch(HealthConnectManager.getRequiredPermissions());
                 }
             });
+        });
+
+        // App settings controls setup
+        switchDarkMode.setChecked(prefs.getBoolean("dark_mode", false));
+        switchDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            prefs.edit().putBoolean("dark_mode", isChecked).apply();
+            if (isChecked) {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+            } else {
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+            }
+            recreate();
+        });
+
+        if (lang.equals("en")) {
+            btnLangEn.setEnabled(false);
+            btnLangDe.setEnabled(true);
+        } else {
+            btnLangDe.setEnabled(false);
+            btnLangEn.setEnabled(true);
+        }
+
+        btnLangDe.setOnClickListener(v -> {
+            prefs.edit().putString("app_language", "de").apply();
+            restartApp();
+        });
+
+        btnLangEn.setOnClickListener(v -> {
+            prefs.edit().putString("app_language", "en").apply();
+            restartApp();
         });
     }
 
@@ -87,6 +135,10 @@ public class SettingsActivity extends AppCompatActivity {
         tvFitbitStatus = findViewById(R.id.tvFitbitStatus);
         btnSyncFitbit = findViewById(R.id.btnSyncFitbit);
         btnEditProfile = findViewById(R.id.btnEditProfile);
+
+        switchDarkMode = findViewById(R.id.switchDarkMode);
+        btnLangDe = findViewById(R.id.btnLangDe);
+        btnLangEn = findViewById(R.id.btnLangEn);
     }
 
     private void displayFitbitStatus() {
@@ -95,36 +147,55 @@ public class SettingsActivity extends AppCompatActivity {
         long fitbitSteps = prefs.getLong("fitbit_steps", 0L);
         int fitbitHeartRate = prefs.getInt("fitbit_heart_rate", 0);
 
+        String lang = prefs.getString("app_language", "de");
+        boolean isEn = lang.equals("en");
+
         if (fitbitSleep > 0.0f || fitbitSteps > 0L || fitbitHeartRate > 0) {
-            tvFitbitStatus.setText(String.format(Locale.getDefault(),
-                "Zuletzt synchronisiert:\nSchlaf: %.1fh | Schritte: %d | Puls: %d bpm",
-                fitbitSleep, fitbitSteps, fitbitHeartRate));
+            String format = isEn 
+                ? "Last synced:\nSleep: %.1fh | Steps: %d | HR: %d bpm" 
+                : "Zuletzt synchronisiert:\nSchlaf: %.1fh | Schritte: %d | Puls: %d bpm";
+            tvFitbitStatus.setText(String.format(Locale.getDefault(), format, fitbitSleep, fitbitSteps, fitbitHeartRate));
         } else {
-            tvFitbitStatus.setText("Nicht verbunden. Tippe unten auf Synchronisieren.");
+            String defaultText = isEn 
+                ? "Not connected. Tap Sync below." 
+                : "Nicht verbunden. Tippe unten auf Synchronisieren.";
+            tvFitbitStatus.setText(defaultText);
         }
     }
 
     private void syncFitbitData() {
-        tvFitbitStatus.setText("Lade Daten aus Health Connect...");
+        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
+        String lang = prefs.getString("app_language", "de");
+        boolean isEn = lang.equals("en");
+
+        tvFitbitStatus.setText(isEn ? "Loading Health Connect data..." : "Lade Daten aus Health Connect...");
         healthConnectManager.fetchHealthData(this, new HealthConnectManager.HealthDataListener() {
             @Override
             public void onDataLoaded(double sleepHours, long steps, int avgHeartRate) {
-                SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
                 prefs.edit()
                         .putFloat("fitbit_sleep_hours", (float) sleepHours)
                         .putLong("fitbit_steps", steps)
                         .putInt("fitbit_heart_rate", avgHeartRate)
                         .apply();
 
-                Toast.makeText(SettingsActivity.this, "Fitbit-Daten erfolgreich synchronisiert!", Toast.LENGTH_SHORT).show();
+                String success = isEn ? "Fitbit data synced successfully!" : "Fitbit-Daten erfolgreich synchronisiert!";
+                Toast.makeText(SettingsActivity.this, success, Toast.LENGTH_SHORT).show();
                 displayFitbitStatus();
             }
 
             @Override
             public void onError(Exception exception) {
-                tvFitbitStatus.setText("Fehler bei der Synchronisation.");
-                Toast.makeText(SettingsActivity.this, "Synchronisationsfehler: " + exception.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+                tvFitbitStatus.setText(isEn ? "Sync failed." : "Fehler bei der Synchronisation.");
+                String err = isEn ? "Sync error: " : "Synchronisationsfehler: ";
+                Toast.makeText(SettingsActivity.this, err + exception.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private void restartApp() {
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }
