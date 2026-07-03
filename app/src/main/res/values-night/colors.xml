@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Mode Color Palette -->
+    <color name="black">#FFFFFFFF</color>
+    <color name="white">#FF1E1E1E</color>
+    <color name="background_white">#FF121212</color>
+
+    <!-- Custom Theme Colors for Dark Mode -->
+    <color name="baby_pink">#FF331E2A</color>
+    <color name="baby_purple">#FF251E33</color>
+    <color name="soft_pink">#FFD291BC</color>
+    <color name="pastel_lavender">#FFD291BC</color>
+
+    <color name="primaryColor">#FFD291BC</color>
+    <color name="primaryVariant">#FF251E33</color>
+    <color name="secondaryColor">#FF251E33</color>
+</resources>
