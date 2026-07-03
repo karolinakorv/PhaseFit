@@ -17,6 +17,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.appbar.MaterialToolbar;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -47,6 +49,40 @@ public class WorkoutActivity extends AppCompatActivity {
     private int painLevel = 0;
     private String lastMood = "";
     private AppDatabase db;
+    private HealthConnectManager healthConnectManager;
+
+    // Helper-Klasse, um lokale und externe Workouts zusammenzuführen und zu sortieren
+    private static class CombinedWorkout {
+        boolean isExternal;
+        int localSessionId;
+        String name;
+        long startTime;
+        long endTime;
+        double calories;
+        int avgHeartRate;
+        int maxHeartRate;
+
+        CombinedWorkout(WorkoutSession session) {
+            this.isExternal = false;
+            this.localSessionId = session.id;
+            this.name = session.name;
+            this.startTime = session.startTime;
+            this.endTime = session.endTime;
+            this.calories = session.caloriesBurned;
+            this.avgHeartRate = session.avgHeartRate;
+            this.maxHeartRate = session.maxHeartRate;
+        }
+
+        CombinedWorkout(HealthConnectManager.ExternalWorkout ext) {
+            this.isExternal = true;
+            this.name = ext.name;
+            this.startTime = ext.startTimeMillis;
+            this.endTime = ext.endTimeMillis;
+            this.calories = ext.calories;
+            this.avgHeartRate = ext.avgHeartRate;
+            this.maxHeartRate = ext.maxHeartRate;
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,6 +90,7 @@ public class WorkoutActivity extends AppCompatActivity {
         setContentView(R.layout.activity_workout);
 
         db = AppDatabase.getInstance(this);
+        healthConnectManager = new HealthConnectManager();
 
         // Bind Views
         tvPhaseInfo = findViewById(R.id.tvPhaseInfo);
@@ -270,13 +307,49 @@ public class WorkoutActivity extends AppCompatActivity {
         else iv.setImageResource(android.R.drawable.ic_menu_directions);
     }
 
-    // Workout history loader
+    // Workout-Verlauf: Lädt lokale Room-Daten und verknüpft sie mit externen Fitbit-Aktivitäten
     private void loadWorkoutHistory() {
         llWorkoutHistoryContainer.removeAllViews();
 
-        List<WorkoutSession> sessions = db.workoutSessionDao().getAllSessions();
+        // 1. Lokale Room-Sessions laden
+        List<WorkoutSession> localSessions = db.workoutSessionDao().getAllSessions();
+        List<CombinedWorkout> combinedList = new ArrayList<>();
+        for (WorkoutSession local : localSessions) {
+            combinedList.add(new CombinedWorkout(local));
+        }
 
-        if (sessions.isEmpty()) {
+        // 2. Health Connect Berechtigungen prüfen und externe Fitbit-Aktivitäten laden
+        healthConnectManager.hasAllPermissions(this, granted -> {
+            if (granted) {
+                // Letzte 30 Tage externe Workouts abrufen
+                healthConnectManager.fetchExternalWorkouts(this, 30, new HealthConnectManager.ExternalWorkoutsListener() {
+                    @Override
+                    public void onWorkoutsLoaded(List<HealthConnectManager.ExternalWorkout> workouts) {
+                        for (HealthConnectManager.ExternalWorkout ext : workouts) {
+                            combinedList.add(new CombinedWorkout(ext));
+                        }
+                        // Sortieren nach Startzeit (neueste zuerst)
+                        combinedList.sort((w1, w2) -> Long.compare(w2.startTime, w1.startTime));
+                        renderCombinedHistory(combinedList);
+                    }
+
+                    @Override
+                    public void onError(Exception exception) {
+                        // Bei Fehlern nur die lokalen Sessions rendern
+                        combinedList.sort((w1, w2) -> Long.compare(w2.startTime, w1.startTime));
+                        renderCombinedHistory(combinedList);
+                    }
+                });
+            } else {
+                // Ohne Berechtigung nur lokale Sessions rendern
+                combinedList.sort((w1, w2) -> Long.compare(w2.startTime, w1.startTime));
+                renderCombinedHistory(combinedList);
+            }
+        });
+    }
+
+    private void renderCombinedHistory(List<CombinedWorkout> workouts) {
+        if (workouts.isEmpty()) {
             tvNoWorkoutsHint.setVisibility(View.VISIBLE);
             return;
         }
@@ -285,44 +358,73 @@ public class WorkoutActivity extends AppCompatActivity {
         LayoutInflater inflater = LayoutInflater.from(this);
         SimpleDateFormat sdf = new SimpleDateFormat("dd. MMM yyyy, HH:mm", Locale.GERMAN);
 
-        for (WorkoutSession session : sessions) {
+        for (CombinedWorkout workout : workouts) {
             View itemView = inflater.inflate(R.layout.item_workout_history, llWorkoutHistoryContainer, false);
 
             TextView tvTitle = itemView.findViewById(R.id.tvHistoryTitle);
             TextView tvDate = itemView.findViewById(R.id.tvHistoryDate);
+            TextView tvSource = itemView.findViewById(R.id.tvHistorySource);
             TextView tvMetrics = itemView.findViewById(R.id.tvHistoryMetrics);
             View btnDelete = itemView.findViewById(R.id.btnDeleteHistory);
+            View indicator = itemView.findViewById(R.id.indicatorBar);
 
-            tvTitle.setText(session.name);
-            tvDate.setText(sdf.format(new Date(session.startTime)));
+            tvTitle.setText(workout.name);
+            tvDate.setText(sdf.format(new Date(workout.startTime)));
 
-            long durationMinutes = (session.endTime - session.startTime) / 60000;
+            long durationMinutes = (workout.endTime - workout.startTime) / 60000;
             String metricsText = String.format(Locale.GERMAN, "Dauer: %d Min. | %.1f kcal | %s",
                     durationMinutes,
-                    session.caloriesBurned,
-                    session.avgHeartRate > 0 ? session.avgHeartRate + " bpm" : "- bpm"
+                    workout.calories,
+                    workout.avgHeartRate > 0 ? workout.avgHeartRate + " bpm" : "- bpm"
             );
             tvMetrics.setText(metricsText);
 
-            itemView.setOnClickListener(v -> {
-                Intent intent = new Intent(WorkoutActivity.this, WorkoutSummaryActivity.class);
-                intent.putExtra("SESSION_ID", session.id);
-                startActivity(intent);
-            });
+            if (workout.isExternal) {
+                // Smartwatch Workout
+                tvSource.setText(" • Quelle: Smartwatch");
+                tvSource.setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.pastel_lavender));
+                
+                // Indikatorbar-Farbe auf Soft-Purple anpassen
+                indicator.setBackgroundColor(androidx.core.content.ContextCompat.getColor(this, R.color.baby_purple));
+                
+                // Mülleimer ausblenden (da das Workout schreibgeschützt in Health Connect liegt)
+                btnDelete.setVisibility(View.GONE);
 
-            btnDelete.setOnClickListener(v -> {
-                new AlertDialog.Builder(WorkoutActivity.this)
-                        .setTitle("Training löschen")
-                        .setMessage("Möchtest du dieses Training wirklich dauerhaft aus deinem Verlauf löschen?")
-                        .setPositiveButton("Ja, löschen", (dialog, which) -> {
-                            db.workoutSessionDao().delete(session);
-                            db.workoutSetDao().deleteSetsForSession(session.id);
-                            loadWorkoutHistory();
-                            Toast.makeText(WorkoutActivity.this, "Training gelöscht", Toast.LENGTH_SHORT).show();
-                        })
-                        .setNegativeButton("Abbrechen", null)
-                        .show();
-            });
+                // Klick zeigt Info-Toast
+                itemView.setOnClickListener(v -> {
+                    Toast.makeText(WorkoutActivity.this, "Dieses Workout wurde von deiner Uhr aufgezeichnet. Details findest du in deiner Fitbit-App.", Toast.LENGTH_LONG).show();
+                });
+            } else {
+                // In PhaseFit selbst geloggtes Training
+                tvSource.setText(" • Quelle: PhaseFit");
+                tvSource.setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.soft_pink));
+                
+                indicator.setBackgroundColor(androidx.core.content.ContextCompat.getColor(this, R.color.pastel_lavender));
+                btnDelete.setVisibility(View.VISIBLE);
+
+                itemView.setOnClickListener(v -> {
+                    Intent intent = new Intent(WorkoutActivity.this, WorkoutSummaryActivity.class);
+                    intent.putExtra("SESSION_ID", workout.localSessionId);
+                    startActivity(intent);
+                });
+
+                btnDelete.setOnClickListener(v -> {
+                    new AlertDialog.Builder(WorkoutActivity.this)
+                            .setTitle("Training löschen")
+                            .setMessage("Möchtest du dieses Training wirklich dauerhaft aus deinem Verlauf löschen?")
+                            .setPositiveButton("Ja, löschen", (dialog, which) -> {
+                                // Lokalen DB Eintrag löschen
+                                WorkoutSession session = new WorkoutSession("", 0, 0, 0, 0, 0);
+                                session.id = workout.localSessionId;
+                                db.workoutSessionDao().delete(session);
+                                db.workoutSetDao().deleteSetsForSession(workout.localSessionId);
+                                loadWorkoutHistory();
+                                Toast.makeText(WorkoutActivity.this, "Training gelöscht", Toast.LENGTH_SHORT).show();
+                            })
+                            .setNegativeButton("Abbrechen", null)
+                            .show();
+                });
+            }
 
             llWorkoutHistoryContainer.addView(itemView);
         }

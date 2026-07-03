@@ -40,21 +40,37 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvHistoryDate"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="03. Juli, 18:30"
-                android:textColor="@android:color/darker_gray"
-                android:textSize="12sp"
-                android:layout_marginTop="2dp" />
+                android:orientation="horizontal"
+                android:layout_marginTop="2dp">
+
+                <TextView
+                    android:id="@+id/tvHistoryDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="03. Juli, 18:30"
+                    android:textColor="@android:color/darker_gray"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvHistorySource"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text=" • Quelle: Fitbit"
+                    android:textColor="@color/soft_pink"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:layout_marginStart="6dp" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvHistoryMetrics"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Dauer: 45 Min. | 320 kcal | 135 bpm"
-                android:textColor="@color/soft_pink"
+                android:textColor="@color/pastel_lavender"
                 android:textSize="13sp"
                 android:layout_marginTop="6dp" />
         </LinearLayout>

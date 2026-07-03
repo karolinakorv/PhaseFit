@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
+import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.SleepSessionRecord
 import androidx.health.connect.client.records.StepsRecord
@@ -28,7 +29,8 @@ class HealthConnectManager {
             HealthPermission.getReadPermission(SleepSessionRecord::class),
             HealthPermission.getReadPermission(HeartRateRecord::class),
             HealthPermission.getReadPermission(StepsRecord::class),
-            HealthPermission.getReadPermission(ActiveCaloriesBurnedRecord::class)
+            HealthPermission.getReadPermission(ActiveCaloriesBurnedRecord::class),
+            HealthPermission.getReadPermission(ExerciseSessionRecord::class)
         )
 
         @JvmStatic
@@ -193,6 +195,116 @@ class HealthConnectManager {
             } catch (e: Exception) {
                 listener.onError(e)
             }
+        }
+    }
+
+    class ExternalWorkout(
+        @JvmField val name: String,
+        @JvmField val startTimeMillis: Long,
+        @JvmField val endTimeMillis: Long,
+        @JvmField val calories: Double,
+        @JvmField val avgHeartRate: Int,
+        @JvmField val maxHeartRate: Int
+    )
+
+    interface ExternalWorkoutsListener {
+        fun onWorkoutsLoaded(workouts: List<ExternalWorkout>)
+        fun onError(exception: Exception)
+    }
+
+    fun fetchExternalWorkouts(context: Context, daysAgo: Int, listener: ExternalWorkoutsListener) {
+        if (!isHealthConnectAvailable(context)) {
+            listener.onWorkoutsLoaded(emptyList())
+            return
+        }
+
+        val client = HealthConnectClient.getOrCreate(context)
+        val startTime = Instant.now().minus(daysAgo.toLong(), ChronoUnit.DAYS)
+        val endTime = Instant.now()
+
+        CoroutineScope(Dispatchers.Main).launch {
+            try {
+                val workoutsList = withContext(Dispatchers.IO) {
+                    val sessionsResponse = client.readRecords(
+                        ReadRecordsRequest(
+                            ExerciseSessionRecord::class,
+                            timeRangeFilter = TimeRangeFilter.between(startTime, endTime)
+                        )
+                    )
+                    val results = mutableListOf<ExternalWorkout>()
+                    for (session in sessionsResponse.records) {
+                        // Skip our own app's sessions to prevent duplicates
+                        if (session.metadata.dataOrigin.packageName == context.packageName) {
+                            continue
+                        }
+
+                        val sTime = session.startTime
+                        val eTime = session.endTime
+
+                        // Fetch active calories for this session
+                        val calResponse = client.readRecords(
+                            ReadRecordsRequest(
+                                ActiveCaloriesBurnedRecord::class,
+                                timeRangeFilter = TimeRangeFilter.between(sTime, eTime)
+                             )
+                        )
+                        val calories = calResponse.records.sumOf { it.energy.inKilocalories }
+
+                        // Fetch heart rate for this session
+                        val hrResponse = client.readRecords(
+                            ReadRecordsRequest(
+                                HeartRateRecord::class,
+                                timeRangeFilter = TimeRangeFilter.between(sTime, eTime)
+                            )
+                        )
+                        var sumHR = 0L
+                        var countHR = 0L
+                        var maxHR = 0
+                        for (record in hrResponse.records) {
+                            for (sample in record.samples) {
+                                val bpm = sample.beatsPerMinute.toInt()
+                                sumHR += bpm
+                                countHR++
+                                if (bpm > maxHR) maxHR = bpm
+                             }
+                        }
+                        val avgHR = if (countHR > 0) (sumHR / countHR).toInt() else 0
+
+                        val typeName = getExerciseTypeName(session.exerciseType)
+                        val sessionName = session.title ?: typeName
+
+                        results.add(
+                            ExternalWorkout(
+                                sessionName,
+                                sTime.toEpochMilli(),
+                                eTime.toEpochMilli(),
+                                calories,
+                                avgHR,
+                                maxHR
+                            )
+                        )
+                    }
+                    results
+                }
+                listener.onWorkoutsLoaded(workoutsList)
+            } catch (e: Exception) {
+                listener.onError(e)
+            }
+        }
+    }
+
+    private fun getExerciseTypeName(type: Int): String {
+        return when (type) {
+            ExerciseSessionRecord.EXERCISE_TYPE_RUNNING -> "Laufen"
+            ExerciseSessionRecord.EXERCISE_TYPE_BIKING -> "Radfahren"
+            ExerciseSessionRecord.EXERCISE_TYPE_SWIMMING_POOL,
+            ExerciseSessionRecord.EXERCISE_TYPE_SWIMMING_OPEN_WATER -> "Schwimmen"
+            ExerciseSessionRecord.EXERCISE_TYPE_YOGA -> "Yoga"
+            ExerciseSessionRecord.EXERCISE_TYPE_WALKING -> "Gehen"
+            ExerciseSessionRecord.EXERCISE_TYPE_PILATES -> "Pilates"
+            ExerciseSessionRecord.EXERCISE_TYPE_HIGH_INTENSITY_INTERVAL_TRAINING -> "HIIT"
+            ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING -> "Krafttraining"
+            else -> "Aktivität"
         }
     }
 }
