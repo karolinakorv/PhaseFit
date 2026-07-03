@@ -42,6 +42,7 @@ public class WorkoutActivity extends AppCompatActivity {
     private LinearLayout llLocationToggle;
     private TextView tvRecommendationHeader;
     private LinearLayout llWorkoutList;
+    private View cardWatchStart;
 
     private TextView tvNoWorkoutsHint;
     private LinearLayout llWorkoutHistoryContainer;
@@ -100,6 +101,7 @@ public class WorkoutActivity extends AppCompatActivity {
         llLocationToggle = findViewById(R.id.llLocationToggle);
         tvRecommendationHeader = findViewById(R.id.tvRecommendationHeader);
         llWorkoutList = findViewById(R.id.llWorkoutList);
+        cardWatchStart = findViewById(R.id.cardWatchStart);
 
         tvNoWorkoutsHint = findViewById(R.id.tvNoWorkoutsHint);
         llWorkoutHistoryContainer = findViewById(R.id.llWorkoutHistoryContainer);
@@ -110,7 +112,7 @@ public class WorkoutActivity extends AppCompatActivity {
         }
 
         // Action Buttons Setup
-        findViewById(R.id.btnStartLiveWorkout).setOnClickListener(v -> {
+        findViewById(R.id.btnStartLiveWorkoutFromCard).setOnClickListener(v -> {
             startActivity(new Intent(this, LiveWorkoutActivity.class));
         });
 
@@ -118,7 +120,7 @@ public class WorkoutActivity extends AppCompatActivity {
 
         // Colleague's Feature Buttons
         findViewById(R.id.btnHandy).setOnClickListener(v -> { selectedDevice = "handy"; showLocationToggles(); });
-        findViewById(R.id.btnWatch).setOnClickListener(v -> { selectedDevice = "watch"; showLocationToggles(); });
+        findViewById(R.id.btnWatch).setOnClickListener(v -> { selectedDevice = "watch"; showWatchStartCard(); });
         findViewById(R.id.btnInside).setOnClickListener(v -> { selectedLocation = "inside"; updateWorkoutList(); });
         findViewById(R.id.btnOutside).setOnClickListener(v -> { selectedLocation = "outside"; updateWorkoutList(); });
         findViewById(R.id.btnGym).setOnClickListener(v -> { selectedLocation = "gym"; updateWorkoutList(); });
@@ -136,6 +138,7 @@ public class WorkoutActivity extends AppCompatActivity {
         // Reset recommended exercise state to prevent blank toggles
         selectedDevice = "";
         selectedLocation = "";
+        cardWatchStart.setVisibility(View.GONE);
         tvLocationHeader.setVisibility(View.GONE);
         llLocationToggle.setVisibility(View.GONE);
         tvRecommendationHeader.setVisibility(View.GONE);
@@ -208,10 +211,19 @@ public class WorkoutActivity extends AppCompatActivity {
 
     // Colleague's helper method: location toggles
     private void showLocationToggles() {
+        cardWatchStart.setVisibility(View.GONE);
         tvLocationHeader.setVisibility(View.VISIBLE);
         llLocationToggle.setVisibility(View.VISIBLE);
         llWorkoutList.removeAllViews();
         tvRecommendationHeader.setVisibility(View.GONE);
+    }
+
+    private void showWatchStartCard() {
+        cardWatchStart.setVisibility(View.VISIBLE);
+        tvLocationHeader.setVisibility(View.GONE);
+        llLocationToggle.setVisibility(View.GONE);
+        tvRecommendationHeader.setVisibility(View.GONE);
+        llWorkoutList.removeAllViews();
     }
 
     // Colleague's helper method: recommended exercise card populator
