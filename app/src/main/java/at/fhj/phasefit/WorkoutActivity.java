@@ -46,6 +46,12 @@ public class WorkoutActivity extends BaseActivity {
     private TextView tvNoWorkoutsHint;
     private LinearLayout llWorkoutHistoryContainer;
 
+    private com.google.android.material.button.MaterialButton btnHandy;
+    private com.google.android.material.button.MaterialButton btnWatch;
+    private com.google.android.material.button.MaterialButton btnInside;
+    private com.google.android.material.button.MaterialButton btnOutside;
+    private com.google.android.material.button.MaterialButton btnGym;
+
     private int painLevel = 0;
     private String lastMood = "";
     private AppDatabase db;
@@ -104,6 +110,12 @@ public class WorkoutActivity extends BaseActivity {
         tvNoWorkoutsHint = findViewById(R.id.tvNoWorkoutsHint);
         llWorkoutHistoryContainer = findViewById(R.id.llWorkoutHistoryContainer);
 
+        btnHandy = findViewById(R.id.btnHandy);
+        btnWatch = findViewById(R.id.btnWatch);
+        btnInside = findViewById(R.id.btnInside);
+        btnOutside = findViewById(R.id.btnOutside);
+        btnGym = findViewById(R.id.btnGym);
+
         MaterialToolbar toolbar = findViewById(R.id.toolbarWorkout);
         if (toolbar != null) {
             toolbar.setNavigationOnClickListener(v -> finish());
@@ -117,11 +129,35 @@ public class WorkoutActivity extends BaseActivity {
         findViewById(R.id.btnBackWorkout).setOnClickListener(v -> finish());
 
         // Colleague's Feature Buttons
-        findViewById(R.id.btnHandy).setOnClickListener(v -> { selectedDevice = "handy"; showLocationToggles(); });
-        findViewById(R.id.btnWatch).setOnClickListener(v -> { selectedDevice = "watch"; showLocationToggles(); });
-        findViewById(R.id.btnInside).setOnClickListener(v -> { selectedLocation = "inside"; updateWorkoutList(); });
-        findViewById(R.id.btnOutside).setOnClickListener(v -> { selectedLocation = "outside"; updateWorkoutList(); });
-        findViewById(R.id.btnGym).setOnClickListener(v -> { selectedLocation = "gym"; updateWorkoutList(); });
+        btnHandy.setOnClickListener(v -> {
+            selectedDevice = "handy";
+            selectedLocation = "";
+            updateDeviceButtons();
+            updateLocationButtons();
+            showLocationToggles();
+        });
+        btnWatch.setOnClickListener(v -> {
+            selectedDevice = "watch";
+            selectedLocation = "";
+            updateDeviceButtons();
+            updateLocationButtons();
+            showLocationToggles();
+        });
+        btnInside.setOnClickListener(v -> {
+            selectedLocation = "inside";
+            updateLocationButtons();
+            updateWorkoutList();
+        });
+        btnOutside.setOnClickListener(v -> {
+            selectedLocation = "outside";
+            updateLocationButtons();
+            updateWorkoutList();
+        });
+        btnGym.setOnClickListener(v -> {
+            selectedLocation = "gym";
+            updateLocationButtons();
+            updateWorkoutList();
+        });
     }
 
     @Override
@@ -136,10 +172,52 @@ public class WorkoutActivity extends BaseActivity {
         // Reset recommended exercise state to prevent blank toggles
         selectedDevice = "";
         selectedLocation = "";
+        updateDeviceButtons();
+        updateLocationButtons();
         tvLocationHeader.setVisibility(View.GONE);
         llLocationToggle.setVisibility(View.GONE);
         tvRecommendationHeader.setVisibility(View.GONE);
         llWorkoutList.removeAllViews();
+    }
+
+    private void updateDeviceButtons() {
+        int activeBg = androidx.core.content.ContextCompat.getColor(this, R.color.pastel_lavender);
+        int inactiveBg = androidx.core.content.ContextCompat.getColor(this, R.color.white);
+        int activeText = androidx.core.content.ContextCompat.getColor(this, R.color.white);
+        int inactiveText = androidx.core.content.ContextCompat.getColor(this, R.color.pastel_lavender);
+
+        if (selectedDevice.equals("handy")) {
+            btnHandy.setBackgroundTintList(android.content.res.ColorStateList.valueOf(activeBg));
+            btnHandy.setTextColor(activeText);
+            btnWatch.setBackgroundTintList(android.content.res.ColorStateList.valueOf(inactiveBg));
+            btnWatch.setTextColor(inactiveText);
+        } else if (selectedDevice.equals("watch")) {
+            btnWatch.setBackgroundTintList(android.content.res.ColorStateList.valueOf(activeBg));
+            btnWatch.setTextColor(activeText);
+            btnHandy.setBackgroundTintList(android.content.res.ColorStateList.valueOf(inactiveBg));
+            btnHandy.setTextColor(inactiveText);
+        } else {
+            btnHandy.setBackgroundTintList(android.content.res.ColorStateList.valueOf(inactiveBg));
+            btnHandy.setTextColor(inactiveText);
+            btnWatch.setBackgroundTintList(android.content.res.ColorStateList.valueOf(inactiveBg));
+            btnWatch.setTextColor(inactiveText);
+        }
+    }
+
+    private void updateLocationButtons() {
+        int activeBg = androidx.core.content.ContextCompat.getColor(this, R.color.pastel_lavender);
+        int inactiveBg = androidx.core.content.ContextCompat.getColor(this, R.color.white);
+        int activeText = androidx.core.content.ContextCompat.getColor(this, R.color.white);
+        int inactiveText = androidx.core.content.ContextCompat.getColor(this, R.color.pastel_lavender);
+
+        btnInside.setBackgroundTintList(android.content.res.ColorStateList.valueOf(selectedLocation.equals("inside") ? activeBg : inactiveBg));
+        btnInside.setTextColor(selectedLocation.equals("inside") ? activeText : inactiveText);
+
+        btnOutside.setBackgroundTintList(android.content.res.ColorStateList.valueOf(selectedLocation.equals("outside") ? activeBg : inactiveBg));
+        btnOutside.setTextColor(selectedLocation.equals("outside") ? activeText : inactiveText);
+
+        btnGym.setBackgroundTintList(android.content.res.ColorStateList.valueOf(selectedLocation.equals("gym") ? activeBg : inactiveBg));
+        btnGym.setTextColor(selectedLocation.equals("gym") ? activeText : inactiveText);
     }
 
     private void loadMoodAndPain() {

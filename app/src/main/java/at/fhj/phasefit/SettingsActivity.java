@@ -106,12 +106,21 @@ public class SettingsActivity extends BaseActivity {
             recreate();
         });
 
+        int activeBg = androidx.core.content.ContextCompat.getColor(this, R.color.pastel_lavender);
+        int inactiveBg = androidx.core.content.ContextCompat.getColor(this, R.color.white);
+        int activeText = androidx.core.content.ContextCompat.getColor(this, R.color.white);
+        int inactiveText = androidx.core.content.ContextCompat.getColor(this, R.color.pastel_lavender);
+
         if (lang.equals("en")) {
-            btnLangEn.setEnabled(false);
-            btnLangDe.setEnabled(true);
+            btnLangEn.setBackgroundTintList(android.content.res.ColorStateList.valueOf(activeBg));
+            btnLangEn.setTextColor(activeText);
+            btnLangDe.setBackgroundTintList(android.content.res.ColorStateList.valueOf(inactiveBg));
+            btnLangDe.setTextColor(inactiveText);
         } else {
-            btnLangDe.setEnabled(false);
-            btnLangEn.setEnabled(true);
+            btnLangDe.setBackgroundTintList(android.content.res.ColorStateList.valueOf(activeBg));
+            btnLangDe.setTextColor(activeText);
+            btnLangEn.setBackgroundTintList(android.content.res.ColorStateList.valueOf(inactiveBg));
+            btnLangEn.setTextColor(inactiveText);
         }
 
         btnLangDe.setOnClickListener(v -> {

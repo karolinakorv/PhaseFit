@@ -98,22 +98,28 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnHandy"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
                     android:text="Handy"
+                    android:textColor="@color/pastel_lavender"
+                    app:strokeColor="@color/pastel_lavender"
+                    app:strokeWidth="1dp"
                     app:cornerRadius="16dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnWatch"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
                     android:text="Uhr"
+                    android:textColor="@color/pastel_lavender"
+                    app:strokeColor="@color/pastel_lavender"
+                    app:strokeWidth="1dp"
                     app:cornerRadius="16dp" />
             </LinearLayout>
 
@@ -139,35 +145,44 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnInside"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="4dp"
                     android:layout_weight="1"
                     android:text="Inside"
                     android:textSize="12sp"
+                    android:textColor="@color/pastel_lavender"
+                    app:strokeColor="@color/pastel_lavender"
+                    app:strokeWidth="1dp"
                     app:cornerRadius="16dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnOutside"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="4dp"
                     android:layout_weight="1"
                     android:text="Outside"
                     android:textSize="12sp"
+                    android:textColor="@color/pastel_lavender"
+                    app:strokeColor="@color/pastel_lavender"
+                    app:strokeWidth="1dp"
                     app:cornerRadius="16dp" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnGym"
-                    style="@style/Widget.Material3.Button.TonalButton"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:layout_weight="1"
                     android:text="Gym"
                     android:textSize="12sp"
+                    android:textColor="@color/pastel_lavender"
+                    app:strokeColor="@color/pastel_lavender"
+                    app:strokeWidth="1dp"
                     app:cornerRadius="16dp" />
             </LinearLayout>
 
