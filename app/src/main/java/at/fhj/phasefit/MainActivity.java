@@ -15,6 +15,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.health.connect.client.PermissionController;
+import java.util.Set;
+import java.util.Locale;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -66,7 +70,7 @@ public class MainActivity extends AppCompatActivity {
             if (id == R.id.nav_home) return true;
             if (id == R.id.nav_log) { startActivity(new Intent(this, PeriodLogActivity.class)); return true; }
             if (id == R.id.nav_workouts) { startActivity(new Intent(this, WorkoutActivity.class)); return true; }
-            if (id == R.id.nav_settings) { showToast("Profil-Einstellungen"); return true; }
+            if (id == R.id.nav_settings) { startActivity(new Intent(this, SettingsActivity.class)); return true; }
             return false;
         });
 
@@ -154,13 +158,23 @@ public class MainActivity extends AppCompatActivity {
             bestWorkout = "Pilates & Flow-Yoga";
         }
 
-        // Logic Override for Mood and Pain
+        // Load Fitbit details
+        float fitbitSleep = prefs.getFloat("fitbit_sleep_hours", 0.0f);
+        long fitbitSteps = prefs.getLong("fitbit_steps", 0L);
+        int fitbitHeartRate = prefs.getInt("fitbit_heart_rate", 0);
+
+        // Logic Override for Mood, Pain and Fitbit Sleep
         if (painLevel > 5) {
             readiness = "Erholung";
             recommendation = "Schmerzlevel " + painLevel + "/10: Heute bitte relaxen. Dein Körper braucht Ruhe. Ein gemütlicher Spaziergang ist okay, aber kein hartes Workout!";
         } else if (lastMood.equalsIgnoreCase("Müde")) {
             readiness = "Regeneration";
             recommendation = "Du fühlst dich müde. Mach heute nur einen gemütlichen Spaziergang und entspann dich.";
+        } else if (fitbitSleep > 0.0f && fitbitSleep < 6.0f) {
+            readiness = "Regeneration (Schlafmangel)";
+            recommendation = String.format(Locale.getDefault(),
+                "Du hast letzte Nacht nur %.1f Stunden geschlafen. Mache heute ein regeneratives Training (z.B. Stretching oder Gehen).",
+                fitbitSleep);
         }
 
         updateDashboard(phase, cycleDay, energy, readiness, recommendation, bestWorkout);

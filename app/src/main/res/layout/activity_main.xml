@@ -26,6 +26,8 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="80dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
@@ -110,7 +112,7 @@
                             android:id="@+id/tvEnergyLevel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Hoch ✨"
+                            android:text="Hoch"
                             android:textColor="@color/white"
                             android:textSize="18sp"
                             android:textStyle="bold" />
