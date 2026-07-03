@@ -26,65 +26,169 @@
             android:orientation="vertical"
             android:padding="24dp">
 
-            <!-- Button: Neues Training starten -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnStartLiveWorkout"
-                style="@style/Widget.Material3.Button"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:text="Neues Training starten"
-                android:textColor="@color/white"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:backgroundTint="@color/pastel_lavender"
-                app:cornerRadius="16dp"
-                android:layout_marginBottom="24dp" />
-
-            <!-- Card: Heutige Empfehlung -->
+            <!-- Cycle Phase and Recommendation Header Card -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="1dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="2dp"
                 app:strokeWidth="0dp"
-                android:backgroundTint="@color/white"
+                android:backgroundTint="@color/baby_pink"
                 android:layout_marginBottom="24dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="20dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Heutige Empfehlung"
-                        android:textColor="@color/soft_pink"
-                        android:textStyle="bold"
-                        android:textSize="14sp" />
+                    android:padding="20dp"
+                    android:gravity="center">
 
                     <TextView
                         android:id="@+id/tvPhaseInfo"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Zyklusphase: Lädt..."
-                        android:textColor="@color/black"
+                        android:textColor="@color/white"
                         android:textStyle="bold"
-                        android:textSize="18sp"
-                        android:layout_marginTop="8dp" />
+                        android:textSize="20sp" />
 
                     <TextView
                         android:id="@+id/tvPhaseWorkoutRecommendation"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Empfohlenes Training wird geladen..."
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="@color/white"
+                        android:alpha="0.9"
                         android:layout_marginTop="8dp"
-                        android:textSize="14sp" />
-
+                        android:textSize="14sp"
+                        android:gravity="center" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <!-- Button: Neues Training starten (Smartwatch) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStartLiveWorkout"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="Freies Training starten"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:backgroundTint="@color/pastel_lavender"
+                app:cornerRadius="20dp"
+                android:layout_marginBottom="24dp" />
+
+            <!-- Colleague's Feature: Wie möchtest du messen? -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Wie möchtest du messen?"
+                android:textColor="@color/pastel_lavender"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:id="@+id/llDeviceToggle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="20dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHandy"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="Handy"
+                    app:cornerRadius="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnWatch"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:text="Uhr"
+                    app:cornerRadius="16dp" />
+            </LinearLayout>
+
+            <!-- Colleague's Feature: Wo bist du? -->
+            <TextView
+                android:id="@+id/tvLocationHeader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Wo bist du?"
+                android:textColor="@color/pastel_lavender"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/llLocationToggle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="20dp"
+                android:visibility="gone">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnInside"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:text="Inside"
+                    android:textSize="12sp"
+                    app:cornerRadius="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnOutside"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="4dp"
+                    android:layout_weight="1"
+                    android:text="Outside"
+                    android:textSize="12sp"
+                    app:cornerRadius="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGym"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:text="Gym"
+                    android:textSize="12sp"
+                    app:cornerRadius="16dp" />
+            </LinearLayout>
+
+            <!-- Colleague's Feature: Empfehlungsliste -->
+            <TextView
+                android:id="@+id/tvRecommendationHeader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Empfehlungen für dich:"
+                android:textColor="@color/pastel_lavender"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/llWorkoutList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="24dp" />
 
             <!-- Trainingsverlauf Titel -->
             <TextView
@@ -103,8 +207,8 @@
                 android:text="Noch keine Trainings absolviert."
                 android:textColor="@android:color/darker_gray"
                 android:gravity="center"
-                android:layout_marginTop="24dp"
-                android:layout_marginBottom="24dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
                 android:visibility="gone" />
 
             <!-- Container für Verlaufselemente -->

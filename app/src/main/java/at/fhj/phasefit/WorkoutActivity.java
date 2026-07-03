@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -29,10 +30,20 @@ import at.fhj.phasefit.database.WorkoutSession;
 public class WorkoutActivity extends AppCompatActivity {
 
     private String currentPhase = "Unbekannt";
+    private String selectedDevice = ""; // handy, watch
+    private String selectedLocation = ""; // inside, outside, gym
+
     private TextView tvPhaseInfo;
     private TextView tvPhaseWorkoutRecommendation;
+    
+    private TextView tvLocationHeader;
+    private LinearLayout llLocationToggle;
+    private TextView tvRecommendationHeader;
+    private LinearLayout llWorkoutList;
+
     private TextView tvNoWorkoutsHint;
     private LinearLayout llWorkoutHistoryContainer;
+
     private int painLevel = 0;
     private String lastMood = "";
     private AppDatabase db;
@@ -47,6 +58,12 @@ public class WorkoutActivity extends AppCompatActivity {
         // Bind Views
         tvPhaseInfo = findViewById(R.id.tvPhaseInfo);
         tvPhaseWorkoutRecommendation = findViewById(R.id.tvPhaseWorkoutRecommendation);
+        
+        tvLocationHeader = findViewById(R.id.tvLocationHeader);
+        llLocationToggle = findViewById(R.id.llLocationToggle);
+        tvRecommendationHeader = findViewById(R.id.tvRecommendationHeader);
+        llWorkoutList = findViewById(R.id.llWorkoutList);
+
         tvNoWorkoutsHint = findViewById(R.id.tvNoWorkoutsHint);
         llWorkoutHistoryContainer = findViewById(R.id.llWorkoutHistoryContainer);
 
@@ -55,28 +72,41 @@ public class WorkoutActivity extends AppCompatActivity {
             toolbar.setNavigationOnClickListener(v -> finish());
         }
 
+        // Action Buttons Setup
         findViewById(R.id.btnStartLiveWorkout).setOnClickListener(v -> {
             startActivity(new Intent(this, LiveWorkoutActivity.class));
         });
 
         findViewById(R.id.btnBackWorkout).setOnClickListener(v -> finish());
+
+        // Colleague's Feature Buttons
+        findViewById(R.id.btnHandy).setOnClickListener(v -> { selectedDevice = "handy"; showLocationToggles(); });
+        findViewById(R.id.btnWatch).setOnClickListener(v -> { selectedDevice = "watch"; showLocationToggles(); });
+        findViewById(R.id.btnInside).setOnClickListener(v -> { selectedLocation = "inside"; updateWorkoutList(); });
+        findViewById(R.id.btnOutside).setOnClickListener(v -> { selectedLocation = "outside"; updateWorkoutList(); });
+        findViewById(R.id.btnGym).setOnClickListener(v -> { selectedLocation = "gym"; updateWorkoutList(); });
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        // Daten bei jedem Anzeigen aktualisieren (z.B. nach Beenden eines Workouts)
+        // Refresh all values on screen return
         calculateCurrentPhase();
         loadMoodAndPain();
         updatePhaseRecommendation();
         loadWorkoutHistory();
+        
+        // Reset recommended exercise state to prevent blank toggles
+        selectedDevice = "";
+        selectedLocation = "";
+        tvLocationHeader.setVisibility(View.GONE);
+        llLocationToggle.setVisibility(View.GONE);
+        tvRecommendationHeader.setVisibility(View.GONE);
+        llWorkoutList.removeAllViews();
     }
 
     private void loadMoodAndPain() {
-        // Schmerzlevel laden
         painLevel = db.symptomDao().getLatestPainLevel();
-
-        // Letzte Stimmung laden
         List<MoodEntry> moods = db.moodDao().getAllEntries();
         if (!moods.isEmpty()) {
             lastMood = moods.get(0).moodName;
@@ -113,7 +143,6 @@ public class WorkoutActivity extends AppCompatActivity {
 
         StringBuilder recommendation = new StringBuilder();
 
-        // Warndialoge vorschalten, falls Schmerzen hoch sind oder Müdigkeit vorliegt
         if (painLevel > 5) {
             recommendation.append("Achtung: Aufgrund deiner Schmerzen (")
                     .append(painLevel)
@@ -122,7 +151,6 @@ public class WorkoutActivity extends AppCompatActivity {
             recommendation.append("Hinweis: Du fühlst dich müde. Reduziere die Intensität und mach heute lieber ein leichtes Regenerationstraining.\n\n");
         }
 
-        // Empfehlung basierend auf Phase
         switch (currentPhase) {
             case "Menstruation":
                 recommendation.append("In deiner Menstruationsphase ist deine Energie am niedrigsten. Wir empfehlen sanftes Yoga, Stretching oder entspannte Spaziergänge. Vermeide heute schweres Krafttraining.");
@@ -141,6 +169,108 @@ public class WorkoutActivity extends AppCompatActivity {
         tvPhaseWorkoutRecommendation.setText(recommendation.toString());
     }
 
+    // Colleague's helper method: location toggles
+    private void showLocationToggles() {
+        tvLocationHeader.setVisibility(View.VISIBLE);
+        llLocationToggle.setVisibility(View.VISIBLE);
+        llWorkoutList.removeAllViews();
+        tvRecommendationHeader.setVisibility(View.GONE);
+    }
+
+    // Colleague's helper method: recommended exercise card populator
+    private void updateWorkoutList() {
+        llWorkoutList.removeAllViews();
+        tvRecommendationHeader.setVisibility(View.VISIBLE);
+        
+        LayoutInflater inflater = LayoutInflater.from(this);
+
+        // Warning hint card inside recommendation list if feeling down
+        if (painLevel > 5 || lastMood.equalsIgnoreCase("Müde")) {
+            View hintView = inflater.inflate(R.layout.item_workout_card, llWorkoutList, false);
+            TextView nameTv = hintView.findViewById(R.id.tvWorkoutName);
+            TextView detailTv = hintView.findViewById(R.id.tvWorkoutDetail);
+            ImageView iconIv = hintView.findViewById(R.id.ivWorkoutIcon);
+
+            hintView.setBackgroundTintList(android.content.res.ColorStateList.valueOf(androidx.core.content.ContextCompat.getColor(this, R.color.baby_pink)));
+            nameTv.setText("Wichtiger Hinweis");
+            nameTv.setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.white));
+            detailTv.setTextColor(androidx.core.content.ContextCompat.getColor(this, R.color.white));
+            iconIv.setColorFilter(androidx.core.content.ContextCompat.getColor(this, R.color.white));
+            
+            if (painLevel > 5) {
+                detailTv.setText("Aufgrund deiner Schmerzen (" + painLevel + "/10) solltest du heute lieber pausieren oder nur ganz sanfte Bewegungen machen.");
+            } else {
+                detailTv.setText("Du fühlst dich müde. Hör auf deinen Körper und mach heute eher ein Regenerations-Training.");
+            }
+            llWorkoutList.addView(hintView);
+        }
+
+        String[] workouts = new String[]{};
+        
+        if (currentPhase.equals("Menstruation")) {
+            if (selectedDevice.equals("watch")) {
+                if (selectedLocation.equals("inside")) workouts = new String[]{"Yoga-Flows", "Stretching-Routinen", "Leichter Unterarmstütz (Plank)", "Bear Crawl"};
+                else if (selectedLocation.equals("outside")) workouts = new String[]{"Leichtes Schwimmen", "Gemütliches Spazierengehen"};
+                else workouts = new String[]{"Leichtes Radfahren", "Mobilitätsübungen"};
+            } else {
+                if (selectedLocation.equals("inside")) workouts = new String[]{"Beckenheben", "Wandsitzen", "Leichte Crunches"};
+                else if (selectedLocation.equals("outside")) workouts = new String[]{"Flottes Gehen / Walking"};
+                else workouts = new String[]{"Gehen auf Laufband (Steigung)", "Step-Ups (niedrige Box)"};
+            }
+        } else if (currentPhase.equals("Follikelphase")) {
+            if (selectedDevice.equals("watch")) {
+                if (selectedLocation.equals("inside")) workouts = new String[]{"Liegestütze", "Dips", "Bergsteiger"};
+                else if (selectedLocation.equals("outside")) workouts = new String[]{"Seilspringen", "Inline-Skaten"};
+                else workouts = new String[]{"Latzug", "Vorgebeugtes Rudern", "Bizepscurls", "Trizepsdrücken"};
+            } else {
+                if (selectedLocation.equals("inside")) workouts = new String[]{"Kniebeugen", "Hampelmann", "Klappmesser"};
+                else if (selectedLocation.equals("outside")) workouts = new String[]{"Ausdauerlauf / Joggen", "Radfahren"};
+                else workouts = new String[]{"Tiefe Ausfallschritte", "Wadenheben", "Box-Step-Ups"};
+            }
+        } else if (currentPhase.equals("Ovulation")) {
+            if (selectedDevice.equals("watch")) {
+                if (selectedLocation.equals("inside")) workouts = new String[]{"Burpees", "Diamond Push-Ups", "Klimmzüge"};
+                else if (selectedLocation.equals("outside")) workouts = new String[]{"Sprints", "Intervallläufe", "Schnelles Schwimmen"};
+                else workouts = new String[]{"Schweres Kreuzheben", "Schweres Bankdrücken", "Schulterdrücken", "Kettlebell-Schwung"};
+            } else {
+                if (selectedLocation.equals("inside")) workouts = new String[]{"Russischer Twist (schnell)", "Schattenboxen", "Fahrrad-Crunches"};
+                else if (selectedLocation.equals("outside")) workouts = new String[]{"Trailrunning", "Treppensprints"};
+                else workouts = new String[]{"Explosive Jump-Squats", "Bulgarische Kniebeugen"};
+            }
+        } else { // Lutealphase
+            if (selectedDevice.equals("watch")) {
+                if (selectedLocation.equals("inside")) workouts = new String[]{"Seitstütz", "Rückenstrecker", "Superman"};
+                else if (selectedLocation.equals("outside")) workouts = new String[]{"Moderates Joggen", "Wandern"};
+                else workouts = new String[]{"Rudergerät", "Crosstrainer", "Einarmiges Rudern", "Face Pulls"};
+            } else {
+                if (selectedLocation.equals("inside")) workouts = new String[]{"Seitliche Ausfallschritte", "Sit-Ups", "Kniehebelauf"};
+                else if (selectedLocation.equals("outside")) workouts = new String[]{"Zügiges Walken", "Moderates Radfahren"};
+                else workouts = new String[]{"Stairmaster", "Sumo-Kniebeugen"};
+            }
+        }
+
+        for (String workout : workouts) {
+            View card = inflater.inflate(R.layout.item_workout_card, llWorkoutList, false);
+            TextView nameTv = card.findViewById(R.id.tvWorkoutName);
+            TextView detailTv = card.findViewById(R.id.tvWorkoutDetail);
+            ImageView iconIv = card.findViewById(R.id.ivWorkoutIcon);
+
+            nameTv.setText(workout);
+            detailTv.setText("Kontrollierte Ausführung");
+            setWorkoutIcon(iconIv, workout);
+            llWorkoutList.addView(card);
+        }
+    }
+
+    private void setWorkoutIcon(ImageView iv, String name) {
+        String lower = name.toLowerCase();
+        if (lower.contains("yoga") || lower.contains("stretch")) iv.setImageResource(android.R.drawable.ic_menu_compass);
+        else if (lower.contains("geh") || lower.contains("walk") || lower.contains("jog") || lower.contains("lauf")) iv.setImageResource(android.R.drawable.ic_menu_mylocation);
+        else if (lower.contains("kraft") || lower.contains("hantel") || lower.contains("push")) iv.setImageResource(android.R.drawable.ic_menu_manage);
+        else iv.setImageResource(android.R.drawable.ic_menu_directions);
+    }
+
+    // Workout history loader
     private void loadWorkoutHistory() {
         llWorkoutHistoryContainer.removeAllViews();
 
@@ -174,14 +304,12 @@ public class WorkoutActivity extends AppCompatActivity {
             );
             tvMetrics.setText(metricsText);
 
-            // Click auf Eintrag öffnet Details
             itemView.setOnClickListener(v -> {
                 Intent intent = new Intent(WorkoutActivity.this, WorkoutSummaryActivity.class);
                 intent.putExtra("SESSION_ID", session.id);
                 startActivity(intent);
             });
 
-            // Delete-Icon click
             btnDelete.setOnClickListener(v -> {
                 new AlertDialog.Builder(WorkoutActivity.this)
                         .setTitle("Training löschen")

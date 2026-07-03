@@ -4,10 +4,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="1dp"
-    app:strokeWidth="1dp"
-    app:strokeColor="@color/baby_pink"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="2dp"
+    app:strokeWidth="0dp"
     android:backgroundTint="@color/white">
 
     <RelativeLayout
@@ -15,34 +14,50 @@
         android:layout_height="wrap_content"
         android:padding="16dp">
 
-        <TextView
-            android:id="@+id/tvHistoryTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Krafttraining"
-            android:textColor="@color/black"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+        <!-- Left Accent Indicator Bar -->
+        <View
+            android:id="@+id/indicatorBar"
+            android:layout_width="4dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:background="@color/pastel_lavender" />
 
-        <TextView
-            android:id="@+id/tvHistoryDate"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/tvHistoryTitle"
-            android:text="03. Juli, 18:30"
-            android:textColor="@android:color/darker_gray"
-            android:textSize="12sp"
-            android:layout_marginTop="4dp" />
+            android:orientation="vertical"
+            android:layout_toEndOf="@id/indicatorBar"
+            android:layout_toStartOf="@+id/btnDeleteHistory"
+            android:layout_marginStart="12dp">
 
-        <TextView
-            android:id="@+id/tvHistoryMetrics"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/tvHistoryDate"
-            android:text="Dauer: 45 Min. | 320 kcal | 135 bpm"
-            android:textColor="@color/pastel_lavender"
-            android:textSize="13sp"
-            android:layout_marginTop="8dp" />
+            <TextView
+                android:id="@+id/tvHistoryTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Krafttraining"
+                android:textColor="@color/pastel_lavender"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvHistoryDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="03. Juli, 18:30"
+                android:textColor="@android:color/darker_gray"
+                android:textSize="12sp"
+                android:layout_marginTop="2dp" />
+
+            <TextView
+                android:id="@+id/tvHistoryMetrics"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Dauer: 45 Min. | 320 kcal | 135 bpm"
+                android:textColor="@color/soft_pink"
+                android:textSize="13sp"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
 
         <ImageButton
             android:id="@+id/btnDeleteHistory"
@@ -52,6 +67,7 @@
             android:layout_centerVertical="true"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@android:drawable/ic_menu_delete"
+            app:tint="@color/soft_pink"
             android:contentDescription="Eintrag löschen" />
 
     </RelativeLayout>
