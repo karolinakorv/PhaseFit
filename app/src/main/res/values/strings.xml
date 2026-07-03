@@ -3,9 +3,25 @@
     <string name="phase_info_label">Aktuelle Phase: %1$s</string>
     <string name="phase_unknown">Unbekannt (Bitte Periode loggen)</string>
     <string name="workout_default_detail">Kontrollierte Ausführung</string>
-    <string name="handy_label">Handy 📱</string>
-    <string name="watch_label">Uhr ⌚</string>
-    <string name="inside_label">Inside 🏠</string>
-    <string name="outside_label">Outside 🌳</string>
-    <string name="gym_label">Gym 🏋️‍♀️</string>
+    <string name="handy_label">Handy</string>
+    <string name="watch_label">Uhr</string>
+    <string name="inside_label">Inside</string>
+    <string name="outside_label">Outside</string>
+    <string name="gym_label">Gym</string>
+    <string name="menu_profile">Profil</string>
+
+    <!-- Settings Strings -->
+    <string name="settings_title">Profil &amp; Fitbit</string>
+    <string name="profile_header">Deine Profildaten</string>
+    <string name="profile_name">Name:</string>
+    <string name="profile_age">Alter:</string>
+    <string name="profile_height">Größe:</string>
+    <string name="profile_weight">Gewicht:</string>
+    <string name="profile_activity">Aktivität:</string>
+    <string name="profile_edit_btn">Profil bearbeiten</string>
+    <string name="app_settings_header">App-Einstellungen</string>
+    <string name="dark_mode_label">Dunkelmodus</string>
+    <string name="language_label">Sprache / Language</string>
+    <string name="fitbit_header">Fitbit Smartwatch-Daten</string>
+    <string name="fitbit_sync_btn">Jetzt synchronisieren</string>
 </resources>

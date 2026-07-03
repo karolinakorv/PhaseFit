@@ -8,4 +8,20 @@
     <string name="inside_label">Inside</string>
     <string name="outside_label">Outside</string>
     <string name="gym_label">Gym</string>
+    <string name="menu_profile">Profile</string>
+
+    <!-- Settings Strings -->
+    <string name="settings_title">Profile &amp; Fitbit</string>
+    <string name="profile_header">Your Profile Data</string>
+    <string name="profile_name">Name:</string>
+    <string name="profile_age">Age:</string>
+    <string name="profile_height">Height:</string>
+    <string name="profile_weight">Weight:</string>
+    <string name="profile_activity">Activity:</string>
+    <string name="profile_edit_btn">Edit Profile</string>
+    <string name="app_settings_header">App Settings</string>
+    <string name="dark_mode_label">Dark Mode</string>
+    <string name="language_label">Language</string>
+    <string name="fitbit_header">Fitbit Smartwatch Data</string>
+    <string name="fitbit_sync_btn">Sync Now</string>
 </resources>

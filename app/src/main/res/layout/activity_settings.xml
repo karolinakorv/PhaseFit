@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/white"
-        app:title="Profil &amp; Fitbit"
+        app:title="@string/settings_title"
         app:titleTextColor="@color/pastel_lavender"
         app:navigationIcon="@android:drawable/ic_menu_revert"
         app:navigationIconTint="@color/pastel_lavender" />
@@ -44,7 +44,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Deine Profildaten"
+                        android:text="@string/profile_header"
                         android:textColor="@color/pastel_lavender"
                         android:textStyle="bold"
                         android:textSize="16sp"
@@ -58,7 +58,7 @@
                         <TextView
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
-                            android:text="Name:"
+                            android:text="@string/profile_name"
                             android:textColor="@android:color/darker_gray" />
                         <TextView
                             android:id="@+id/tvSettingsName"
@@ -77,7 +77,7 @@
                         <TextView
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
-                            android:text="Alter:"
+                            android:text="@string/profile_age"
                             android:textColor="@android:color/darker_gray" />
                         <TextView
                             android:id="@+id/tvSettingsAge"
@@ -95,7 +95,7 @@
                         <TextView
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
-                            android:text="Größe:"
+                            android:text="@string/profile_height"
                             android:textColor="@android:color/darker_gray" />
                         <TextView
                             android:id="@+id/tvSettingsHeight"
@@ -113,7 +113,7 @@
                         <TextView
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
-                            android:text="Gewicht:"
+                            android:text="@string/profile_weight"
                             android:textColor="@android:color/darker_gray" />
                         <TextView
                             android:id="@+id/tvSettingsWeight"
@@ -131,7 +131,7 @@
                         <TextView
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
-                            android:text="Aktivität:"
+                            android:text="@string/profile_activity"
                             android:textColor="@android:color/darker_gray" />
                         <TextView
                             android:id="@+id/tvSettingsActivity"
@@ -146,7 +146,7 @@
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Profil bearbeiten"
+                        android:text="@string/profile_edit_btn"
                         app:cornerRadius="12dp" />
 
                 </LinearLayout>
@@ -171,7 +171,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="App-Einstellungen"
+                        android:text="@string/app_settings_header"
                         android:textColor="@color/pastel_lavender"
                         android:textStyle="bold"
                         android:textSize="16sp"
@@ -182,7 +182,7 @@
                         android:id="@+id/switchDarkMode"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Dunkelmodus"
+                        android:text="@string/dark_mode_label"
                         android:textColor="@color/black"
                         android:textSize="14sp"
                         android:layout_marginBottom="20dp" />
@@ -191,7 +191,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Sprache / Language"
+                        android:text="@string/language_label"
                         android:textColor="@android:color/darker_gray"
                         android:textSize="12sp"
                         android:layout_marginBottom="8dp" />
@@ -203,22 +203,28 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnLangDe"
-                            style="@style/Widget.Material3.Button.TonalButton"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginEnd="6dp"
                             android:text="Deutsch"
+                            android:textColor="@color/pastel_lavender"
+                            app:strokeColor="@color/pastel_lavender"
+                            app:strokeWidth="1dp"
                             app:cornerRadius="12dp" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnLangEn"
-                            style="@style/Widget.Material3.Button.TonalButton"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:layout_marginStart="6dp"
                             android:text="English"
+                            android:textColor="@color/pastel_lavender"
+                            app:strokeColor="@color/pastel_lavender"
+                            app:strokeWidth="1dp"
                             app:cornerRadius="12dp" />
                     </LinearLayout>
 
@@ -246,7 +252,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Fitbit Smartwatch-Daten"
+                        android:text="@string/fitbit_header"
                         android:textColor="@color/pastel_lavender"
                         android:textStyle="bold"
                         android:textSize="16sp" />
@@ -266,7 +272,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="Jetzt synchronisieren"
+                        android:text="@string/fitbit_sync_btn"
                         app:cornerRadius="12dp" />
 
                 </LinearLayout>
