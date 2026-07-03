@@ -8,7 +8,7 @@ android {
 
     defaultConfig {
         applicationId = "at.fhj.phasefit"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
@@ -41,6 +41,9 @@ dependencies {
     val room_version = "2.6.1"
     implementation("androidx.room:room-runtime:$room_version")
     annotationProcessor("androidx.room:room-compiler:$room_version")
+
+    // Health Connect SDK
+    implementation("androidx.health.connect:connect-client:1.1.0-alpha07")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)

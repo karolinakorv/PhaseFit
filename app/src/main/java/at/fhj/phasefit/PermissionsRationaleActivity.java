@@ -1,0 +1,15 @@
+package at.fhj.phasefit;
+
+import android.os.Bundle;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class PermissionsRationaleActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_permissions_rationale);
+
+        findViewById(R.id.btnBackRationale).setOnClickListener(v -> finish());
+    }
+}
