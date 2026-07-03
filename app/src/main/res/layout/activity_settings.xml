@@ -59,7 +59,7 @@
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             android:text="@string/profile_name"
-                            android:textColor="@android:color/darker_gray" />
+                            android:textColor="@color/text_secondary" />
                         <TextView
                             android:id="@+id/tvSettingsName"
                             android:layout_width="wrap_content"
@@ -78,7 +78,7 @@
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             android:text="@string/profile_age"
-                            android:textColor="@android:color/darker_gray" />
+                            android:textColor="@color/text_secondary" />
                         <TextView
                             android:id="@+id/tvSettingsAge"
                             android:layout_width="wrap_content"
@@ -96,7 +96,7 @@
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             android:text="@string/profile_height"
-                            android:textColor="@android:color/darker_gray" />
+                            android:textColor="@color/text_secondary" />
                         <TextView
                             android:id="@+id/tvSettingsHeight"
                             android:layout_width="wrap_content"
@@ -114,7 +114,7 @@
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             android:text="@string/profile_weight"
-                            android:textColor="@android:color/darker_gray" />
+                            android:textColor="@color/text_secondary" />
                         <TextView
                             android:id="@+id/tvSettingsWeight"
                             android:layout_width="wrap_content"
@@ -132,7 +132,7 @@
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             android:text="@string/profile_activity"
-                            android:textColor="@android:color/darker_gray" />
+                            android:textColor="@color/text_secondary" />
                         <TextView
                             android:id="@+id/tvSettingsActivity"
                             android:layout_width="wrap_content"
@@ -192,7 +192,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/language_label"
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:layout_marginBottom="8dp" />
 
@@ -262,7 +262,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Nicht verbunden. Tippe unten auf Synchronisieren."
-                        android:textColor="@android:color/darker_gray"
+                        android:textColor="@color/text_secondary"
                         android:layout_marginTop="8dp"
                         android:textSize="14sp" />
 

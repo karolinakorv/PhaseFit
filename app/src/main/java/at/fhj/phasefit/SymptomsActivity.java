@@ -36,6 +36,29 @@ public class SymptomsActivity extends BaseActivity {
         Button btnBack = findViewById(R.id.btnBackSymptoms);
         Slider sliderPain = findViewById(R.id.sliderPainMain);
 
+        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
+        boolean isEn = prefs.getString("app_language", "de").equals("en");
+
+        // Translate views
+        MaterialToolbar toolbar = findViewById(R.id.toolbarSymptoms);
+        if (toolbar != null) {
+            toolbar.setTitle(isEn ? "How are you feeling today?" : "Wie geht es dir heute?");
+        }
+        TextView tvPainTitle = findViewById(R.id.tvPainTitle);
+        if (tvPainTitle != null) {
+            tvPainTitle.setText(isEn ? "Pain Level: 1-10" : "Schmerzenlevel: 1-10");
+        }
+        TextView tvPainSubtitle = findViewById(R.id.tvPainSubtitle);
+        if (tvPainSubtitle != null) {
+            tvPainSubtitle.setText(isEn ? "(Drag the slider to adjust)" : "(Zieh den Kreis in die Richtung der Zahl)");
+        }
+        TextView tvSelectSymptomsTitle = findViewById(R.id.tvSelectSymptomsTitle);
+        if (tvSelectSymptomsTitle != null) {
+            tvSelectSymptomsTitle.setText(isEn ? "Select Symptoms" : "Symptome auswählen");
+        }
+        btnSaveSymptoms.setText(isEn ? "Save Symptoms" : "Symptome speichern");
+        btnBack.setText(isEn ? "Back" : "Zurück");
+
         // Load existing pain level from Database
         AppDatabase db = AppDatabase.getInstance(this);
         currentPainLevel = db.symptomDao().getLatestPainLevel();
@@ -43,6 +66,8 @@ public class SymptomsActivity extends BaseActivity {
 
         sliderPain.addOnChangeListener((slider, value, fromUser) -> {
             currentPainLevel = (int) value;
+            // Save pain level to prefs directly so main screen reads it immediately
+            prefs.edit().putInt("current_pain_level", currentPainLevel).apply();
         });
 
         List<String> symptoms = Arrays.asList(
@@ -61,7 +86,7 @@ public class SymptomsActivity extends BaseActivity {
 
         for (String symptom : symptoms) {
             Chip chip = new Chip(this);
-            chip.setText(symptom);
+            chip.setText(Localizer.get(this, symptom));
             chip.setCheckable(true);
             chip.setChipBackgroundColor(backgroundStates);
             chip.setTextColor(textStates);
@@ -70,7 +95,7 @@ public class SymptomsActivity extends BaseActivity {
             
             chip.setOnCheckedChangeListener((buttonView, isChecked) -> {
                 if (isChecked && (symptom.equals("Schmerzen") || symptom.equals("Krämpfe") || symptom.equals("Rückenschmerzen"))) {
-                    Toast.makeText(this, "Bitte gib oben dein Schmerzlevel an", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, isEn ? "Please select your pain level above" : "Bitte gib oben dein Schmerzlevel an", Toast.LENGTH_SHORT).show();
                 }
             });
             
@@ -84,7 +109,9 @@ public class SymptomsActivity extends BaseActivity {
             for (int i = 0; i < cgSymptomsList.getChildCount(); i++) {
                 Chip chip = (Chip) cgSymptomsList.getChildAt(i);
                 if (chip.isChecked()) {
-                    db.symptomDao().insert(new SymptomEntry(now, chip.getText().toString(), currentPainLevel));
+                    // Save in database using the original key so DB is consistent, but display is localized
+                    String originalKey = symptoms.get(i);
+                    db.symptomDao().insert(new SymptomEntry(now, originalKey, currentPainLevel));
                     count++;
                 }
             }
@@ -96,10 +123,10 @@ public class SymptomsActivity extends BaseActivity {
             }
 
             if (count > 0) {
-                Toast.makeText(this, "Daten in Room gespeichert! 🌸", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, isEn ? "Symptoms saved successfully!" : "Symptome erfolgreich gespeichert!", Toast.LENGTH_SHORT).show();
                 finish();
             } else {
-                Toast.makeText(this, "Bitte wähle etwas aus!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, isEn ? "Please select at least one option!" : "Bitte wähle etwas aus!", Toast.LENGTH_SHORT).show();
             }
         });
 

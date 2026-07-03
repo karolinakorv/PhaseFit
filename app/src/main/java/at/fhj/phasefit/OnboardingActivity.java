@@ -7,9 +7,11 @@ import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
-import androidx.appcompat.app.AppCompatActivity;
+
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
 import at.fhj.phasefit.database.AppDatabase;
 import at.fhj.phasefit.database.UserEntry;
@@ -19,8 +21,7 @@ public class OnboardingActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        
-        // Check if onboarding is already done
+
         SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
         if (prefs.getBoolean("onboarding_complete", false)) {
             startActivity(new Intent(this, MainActivity.class));
@@ -30,6 +31,11 @@ public class OnboardingActivity extends BaseActivity {
 
         setContentView(R.layout.activity_onboarding);
 
+        boolean isEn = prefs.getString("app_language", "de").equals("en");
+
+        TextView tvTitle = findViewById(R.id.tvTitle);
+        TextView tvSubtitle = findViewById(R.id.tvSubtitle);
+        TextView tvActivityTitle = findViewById(R.id.tvActivityTitle);
         TextInputEditText etName = findViewById(R.id.etName);
         TextInputEditText etAge = findViewById(R.id.etAge);
         TextInputEditText etHeight = findViewById(R.id.etHeight);
@@ -37,8 +43,32 @@ public class OnboardingActivity extends BaseActivity {
         AutoCompleteTextView actvActivity = findViewById(R.id.actvActivity);
         Button btnContinue = findViewById(R.id.btnContinue);
 
+        TextInputLayout tilName = findViewById(R.id.tilName);
+        TextInputLayout tilAge = findViewById(R.id.tilAge);
+        TextInputLayout tilHeight = findViewById(R.id.tilHeight);
+        TextInputLayout tilWeight = findViewById(R.id.tilWeight);
+        TextInputLayout tilActivity = findViewById(R.id.tilActivity);
+
+        // Localize Static Text
+        tvTitle.setText(isEn ? "Welcome to PhaseFit" : "Willkommen bei PhaseFit");
+        tvSubtitle.setText(isEn ? "Tell us a bit about yourself" : "Erzähl uns ein bisschen über dich");
+        tvActivityTitle.setText(isEn ? "How active are you?" : "Wie aktiv bist du?");
+        btnContinue.setText(isEn ? "Continue" : "Weiter");
+
+        tilName.setHint(isEn ? "Your Name" : "Dein Name");
+        tilAge.setHint(isEn ? "Age" : "Alter");
+        tilHeight.setHint(isEn ? "Height (cm)" : "Größe (cm)");
+        tilWeight.setHint(isEn ? "Weight (kg)" : "Gewicht (kg)");
+        actvActivity.setHint(isEn ? "Select activity level" : "Aktivitätslevel wählen");
+
         // Setup Activity Level Dropdown
-        String[] activityLevels = {
+        String[] activityLevels = isEn ? new String[]{
+                "I never do sports",
+                "1-2 times a week",
+                "3-4 times a week",
+                "5-6 times a week",
+                "Every day"
+        } : new String[]{
                 "Ich mache nie Sport",
                 "1-2 mal pro Woche",
                 "3-4 mal pro Woche",
@@ -55,7 +85,22 @@ public class OnboardingActivity extends BaseActivity {
         etAge.setText(prefs.getString("user_age", ""));
         etHeight.setText(prefs.getString("user_height", ""));
         etWeight.setText(prefs.getString("user_weight", ""));
-        actvActivity.setText(prefs.getString("user_activity_level", ""), false);
+        
+        String savedActivity = prefs.getString("user_activity_level", "");
+        // Map saved level if language has changed
+        if (!savedActivity.isEmpty()) {
+            if (isEn && savedActivity.equals("Ich mache nie Sport")) savedActivity = "I never do sports";
+            else if (isEn && savedActivity.equals("1-2 mal pro Woche")) savedActivity = "1-2 times a week";
+            else if (isEn && savedActivity.equals("3-4 mal pro Woche")) savedActivity = "3-4 times a week";
+            else if (isEn && savedActivity.equals("5-6 mal pro Woche")) savedActivity = "5-6 times a week";
+            else if (isEn && savedActivity.equals("Jeden Tag")) savedActivity = "Every day";
+            else if (!isEn && savedActivity.equals("I never do sports")) savedActivity = "Ich mache nie Sport";
+            else if (!isEn && savedActivity.equals("1-2 times a week")) savedActivity = "1-2 mal pro Woche";
+            else if (!isEn && savedActivity.equals("3-4 times a week")) savedActivity = "3-4 mal pro Woche";
+            else if (!isEn && savedActivity.equals("5-6 times a week")) savedActivity = "5-6 mal pro Woche";
+            else if (!isEn && savedActivity.equals("Every day")) savedActivity = "Jeden Tag";
+        }
+        actvActivity.setText(savedActivity, false);
 
         btnContinue.setOnClickListener(v -> {
             String name = etName.getText().toString().trim();
@@ -88,7 +133,7 @@ public class OnboardingActivity extends BaseActivity {
                         new Thread(() -> {
                             AppDatabase.getInstance(OnboardingActivity.this).clearAllTables();
                         }).start();
-                        Toast.makeText(this, "Neuer Benutzer erkannt. Alte Daten gelöscht.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, isEn ? "New user detected. Old data cleared." : "Neuer Benutzer erkannt. Alte Daten gelöscht.", Toast.LENGTH_SHORT).show();
                     }
 
                     // Save to Room Database
@@ -109,10 +154,10 @@ public class OnboardingActivity extends BaseActivity {
                     startActivity(new Intent(OnboardingActivity.this, MainActivity.class));
                     finish();
                 } catch (NumberFormatException e) {
-                    Toast.makeText(this, "Bitte gib gültige Zahlen ein!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, isEn ? "Please enter valid numbers!" : "Bitte gib gültige Zahlen ein!", Toast.LENGTH_SHORT).show();
                 }
             } else {
-                Toast.makeText(this, "Bitte fülle alle Felder aus!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, isEn ? "Please fill all fields!" : "Bitte fülle alle Felder aus!", Toast.LENGTH_SHORT).show();
             }
         });
     }

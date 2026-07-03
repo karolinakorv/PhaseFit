@@ -44,6 +44,22 @@ public class PeriodLogActivity extends BaseActivity {
         com.google.android.material.button.MaterialButton btnBack = findViewById(R.id.btnBackPeriod);
         RecyclerView rvHistory = findViewById(R.id.rvPeriodHistory);
 
+        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
+        boolean isEn = prefs.getString("app_language", "de").equals("en");
+
+        MaterialToolbar toolbar = findViewById(R.id.toolbarPeriod);
+        if (toolbar != null) {
+            toolbar.setTitle(isEn ? "Log Period" : "Periode eintragen");
+        }
+
+        TextView tvHistoryHeader = findViewById(R.id.tvHistoryHeader);
+        if (tvHistoryHeader != null) {
+            tvHistoryHeader.setText(isEn ? "Your History" : "Deine Historie");
+        }
+
+        btnAddNew.setText(isEn ? "Log New Period" : "Neue Periode eintragen");
+        btnBack.setText(isEn ? "Back" : "Zurück");
+
         // Setup History RecyclerView
         historyAdapter = new PeriodHistoryAdapter();
         rvHistory.setLayoutManager(new LinearLayoutManager(this));
@@ -72,8 +88,13 @@ public class PeriodLogActivity extends BaseActivity {
     }
 
     private void showDatePicker(PeriodEntry existingEntry) {
+        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
+        boolean isEn = prefs.getString("app_language", "de").equals("en");
+
         MaterialDatePicker.Builder<Pair<Long, Long>> builder = MaterialDatePicker.Builder.dateRangePicker()
-                .setTitleText(existingEntry == null ? "Zeitraum der Periode wählen" : "Periode bearbeiten")
+                .setTitleText(existingEntry == null 
+                        ? (isEn ? "Select Period Range" : "Zeitraum der Periode wählen") 
+                        : (isEn ? "Edit Period" : "Periode bearbeiten"))
                 .setTheme(com.google.android.material.R.style.ThemeOverlay_Material3_MaterialCalendar);
 
         if (existingEntry != null) {
@@ -86,12 +107,12 @@ public class PeriodLogActivity extends BaseActivity {
             if (selection.first != null && selection.second != null) {
                 if (existingEntry == null) {
                     db.periodDao().insert(new PeriodEntry(selection.first, selection.second));
-                    Toast.makeText(this, "Periode gespeichert! ✨", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, isEn ? "Period saved!" : "Periode gespeichert!", Toast.LENGTH_SHORT).show();
                 } else {
                     existingEntry.startDate = selection.first;
                     existingEntry.endDate = selection.second;
                     db.periodDao().update(existingEntry);
-                    Toast.makeText(this, "Periode aktualisiert! ✨", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, isEn ? "Period updated!" : "Periode aktualisiert!", Toast.LENGTH_SHORT).show();
                 }
                 refreshAll();
             }
@@ -101,16 +122,19 @@ public class PeriodLogActivity extends BaseActivity {
     }
 
     private void showEditDeleteDialog(PeriodEntry entry) {
+        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
+        boolean isEn = prefs.getString("app_language", "de").equals("en");
+
         new AlertDialog.Builder(this)
-                .setTitle("Eintrag verwalten")
-                .setMessage("Möchtest du diesen Zeitraum bearbeiten oder löschen?")
-                .setPositiveButton("Bearbeiten", (dialog, which) -> showDatePicker(entry))
-                .setNegativeButton("Löschen", (dialog, which) -> {
+                .setTitle(isEn ? "Manage Entry" : "Eintrag verwalten")
+                .setMessage(isEn ? "Do you want to edit or delete this period range?" : "Möchtest du diesen Zeitraum bearbeiten oder löschen?")
+                .setPositiveButton(isEn ? "Edit" : "Bearbeiten", (dialog, which) -> showDatePicker(entry))
+                .setNegativeButton(isEn ? "Delete" : "Löschen", (dialog, which) -> {
                     db.periodDao().delete(entry);
-                    Toast.makeText(this, "Eintrag gelöscht", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, isEn ? "Entry deleted" : "Eintrag gelöscht", Toast.LENGTH_SHORT).show();
                     refreshAll();
                 })
-                .setNeutralButton("Abbrechen", null)
+                .setNeutralButton(isEn ? "Cancel" : "Abbrechen", null)
                 .show();
     }
 

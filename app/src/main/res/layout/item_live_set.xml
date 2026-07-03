@@ -11,7 +11,7 @@
         android:layout_width="60dp"
         android:layout_height="wrap_content"
         android:text="Satz 1"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="@color/text_secondary"
         android:textStyle="bold" />
 
     <EditText
@@ -28,7 +28,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="kg  ×"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="@color/text_secondary"
         android:layout_marginEnd="16dp" />
 
     <EditText
@@ -42,10 +42,11 @@
         android:gravity="center" />
 
     <TextView
+        android:id="@+id/tvRepsLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Reps"
-        android:textColor="@android:color/darker_gray"
+        android:textColor="@color/text_secondary"
         android:layout_weight="1" />
 
     <ImageButton

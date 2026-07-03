@@ -29,7 +29,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="PhaseFit nutzt Google Health Connect, um Fitness- und Gesundheitsdaten von deiner Google Fitbit Smartwatch auszulesen. Deine Daten werden ausschließlich lokal auf deinem Gerät verarbeitet und niemals an externe Server übermittelt."
-        android:textColor="@android:color/darker_gray"
+        android:textColor="@color/text_secondary"
         android:textSize="14sp"
         android:layout_marginTop="16dp"
         android:gravity="center"
@@ -70,7 +70,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Um dein tägliches Energieniveau zu bewerten und müden Phasen vorzubeugen."
-                android:textColor="@android:color/darker_gray"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
@@ -102,7 +102,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Um die Intensität deiner Workouts an deine kardiovaskuläre Fitness anzupassen."
-                android:textColor="@android:color/darker_gray"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
@@ -133,7 +133,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Um deine tägliche Aktivität als Teil deines Workouts zu verbuchen."
-                android:textColor="@android:color/darker_gray"
+                android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>

@@ -27,6 +27,7 @@
             android:orientation="vertical">
 
             <TextView
+                android:id="@+id/tvPainTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Schmerzenlevel: 1-10"
@@ -36,6 +37,7 @@
                 android:layout_marginTop="16dp" />
 
             <TextView
+                android:id="@+id/tvPainSubtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="(Zieh den Kreis in die Richtung der Zahl)"
@@ -56,6 +58,7 @@
                 app:trackColorInactive="@color/background_white" />
 
             <TextView
+                android:id="@+id/tvSelectSymptomsTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Symptome auswählen"

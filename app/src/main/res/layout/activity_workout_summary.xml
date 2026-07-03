@@ -42,6 +42,7 @@
                     android:padding="20dp">
 
                     <TextView
+                        android:id="@+id/tvSummaryStatsHeader"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Kraftwerte des Trainings"
@@ -56,6 +57,7 @@
                         android:orientation="horizontal"
                         android:layout_marginBottom="8dp">
                         <TextView
+                            android:id="@+id/tvSummaryLabelDuration"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:layout_height="wrap_content"
@@ -77,6 +79,7 @@
                         android:orientation="horizontal"
                         android:layout_marginBottom="8dp">
                         <TextView
+                            android:id="@+id/tvSummaryLabelVolume"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:layout_height="wrap_content"
@@ -97,6 +100,7 @@
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
                         <TextView
+                            android:id="@+id/tvSummaryLabelSets"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:layout_height="wrap_content"
@@ -133,6 +137,7 @@
                     android:padding="20dp">
 
                     <TextView
+                        android:id="@+id/tvSummaryFitbitHeader"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Fitbit Smartwatch-Zusammenfassung"
@@ -148,11 +153,12 @@
                         android:layout_marginBottom="8dp"
                         android:gravity="center_vertical">
                         <TextView
+                            android:id="@+id/tvSummaryLabelCalories"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:layout_height="wrap_content"
                             android:text="Aktiv-Kalorien:"
-                            android:textColor="@android:color/darker_gray" />
+                            android:textColor="@color/text_secondary" />
                         <TextView
                             android:id="@+id/tvSummaryCalories"
                             android:layout_width="wrap_content"
@@ -169,11 +175,12 @@
                         android:orientation="horizontal"
                         android:layout_marginBottom="8dp">
                         <TextView
+                            android:id="@+id/tvSummaryLabelAvgHR"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:layout_height="wrap_content"
                             android:text="Durchschnittlicher Puls:"
-                            android:textColor="@android:color/darker_gray" />
+                            android:textColor="@color/text_secondary" />
                         <TextView
                             android:id="@+id/tvSummaryAvgHR"
                             android:layout_width="wrap_content"
@@ -188,11 +195,12 @@
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
                         <TextView
+                            android:id="@+id/tvSummaryLabelMaxHR"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:layout_height="wrap_content"
                             android:text="Spitzenpuls:"
-                            android:textColor="@android:color/darker_gray" />
+                            android:textColor="@color/text_secondary" />
                         <TextView
                             android:id="@+id/tvSummaryMaxHR"
                             android:layout_width="wrap_content"
@@ -207,6 +215,7 @@
 
             <!-- Detailed Exercises List -->
             <TextView
+                android:id="@+id/tvSummaryExercisesHeader"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Übungsverlauf"

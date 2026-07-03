@@ -4,6 +4,7 @@
     <color name="black">#FFFFFFFF</color>
     <color name="white">#FF1E1E1E</color>
     <color name="background_white">#FF121212</color>
+    <color name="text_secondary">#FFB0B0B0</color>
 
     <!-- Custom Theme Colors for Dark Mode -->
     <color name="baby_pink">#FF331E2A</color>

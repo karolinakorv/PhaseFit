@@ -24,6 +24,34 @@ public class Localizer {
             case "Wütend": return isEn ? "Angry" : "Wütend";
             case "Neutral": return isEn ? "Neutral" : "Neutral";
             case "Ängstlich": return isEn ? "Anxious" : "Ängstlich";
+            case "Gereizt": return isEn ? "Irritated" : "Gereizt";
+            case "Weinend": return isEn ? "Crying" : "Weinend";
+            
+            // Symptoms
+            case "Abgeschlagenheit": return isEn ? "Fatigue" : "Abgeschlagenheit";
+            case "Akne": return isEn ? "Acne" : "Akne";
+            case "Angstgefühle": return isEn ? "Anxiety" : "Angstgefühle";
+            case "Blähungen": return isEn ? "Bloating" : "Blähungen";
+            case "Brustspannen": return isEn ? "Breast Tenderness" : "Brustspannen";
+            case "Durchfall": return isEn ? "Diarrhea" : "Durchfall";
+            case "Empfindlichkeit": return isEn ? "Sensitivity" : "Empfindlichkeit";
+            case "Fressattacken": return isEn ? "Binge Eating" : "Fressattacken";
+            case "Gereiztheit": return isEn ? "Irritability" : "Gereiztheit";
+            case "Heißhunger": return isEn ? "Food Cravings" : "Heißhunger";
+            case "Kopfschmerzen": return isEn ? "Headache" : "Kopfschmerzen";
+            case "Konzentrationsmangel": return isEn ? "Lack of Concentration" : "Konzentrationsmangel";
+            case "Krämpfe": return isEn ? "Cramps" : "Krämpfe";
+            case "Lustlosigkeit": return isEn ? "Loss of Interest" : "Lustlosigkeit";
+            case "Müdigkeit": return isEn ? "Tiredness" : "Müdigkeit";
+            case "Nervosität": return isEn ? "Nervousness" : "Nervosität";
+            case "Rückenschmerzen": return isEn ? "Back Pain" : "Rückenschmerzen";
+            case "Schlafstörungen": return isEn ? "Sleep Issues" : "Schlafstörungen";
+            case "Stimmungsschwankungen": return isEn ? "Mood Swings" : "Stimmungsschwankungen";
+            case "Traurigkeit": return isEn ? "Sadness" : "Traurigkeit";
+            case "Übelkeit": return isEn ? "Nausea" : "Übelkeit";
+            case "Verstopfung": return isEn ? "Constipation" : "Verstopfung";
+            case "Wassereinlagerungen": return isEn ? "Water Retention" : "Wassereinlagerungen";
+            case "Schmerzen": return isEn ? "Pain" : "Schmerzen";
             
             // Übungen / Exercises
             case "Yoga-Flows": return isEn ? "Yoga Flows" : "Yoga-Flows";
