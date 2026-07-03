@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">PhaseFit</string>
+    <string name="phase_info_label">Current Phase: %1$s</string>
+    <string name="phase_unknown">Unknown (Please log period)</string>
+    <string name="workout_default_detail">Controlled Execution</string>
+    <string name="handy_label">Phone</string>
+    <string name="watch_label">Watch</string>
+    <string name="inside_label">Inside</string>
+    <string name="outside_label">Outside</string>
+    <string name="gym_label">Gym</string>
+</resources>
