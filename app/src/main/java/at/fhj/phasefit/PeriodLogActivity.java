@@ -20,7 +20,7 @@ import java.util.Locale;
 import at.fhj.phasefit.database.AppDatabase;
 import at.fhj.phasefit.database.PeriodEntry;
 
-public class PeriodLogActivity extends AppCompatActivity {
+public class PeriodLogActivity extends BaseActivity {
 
     private TextView tvMonthName;
     private GridView gvCalendar;

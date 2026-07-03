@@ -65,6 +65,20 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Button: Freies Training starten -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStartLiveWorkout"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="Freies Training starten"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:backgroundTint="@color/pastel_lavender"
+                app:cornerRadius="20dp"
+                android:layout_marginBottom="24dp" />
+
             <!-- Colleague's Feature: Wie möchtest du messen? -->
             <TextView
                 android:layout_width="wrap_content"
@@ -102,53 +116,6 @@
                     android:text="Uhr"
                     app:cornerRadius="16dp" />
             </LinearLayout>
-
-            <!-- Card: Start live workout (shown when "Uhr" is selected) -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardWatchStart"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="2dp"
-                app:strokeWidth="0dp"
-                android:backgroundTint="@color/white"
-                android:layout_marginBottom="24dp"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="20dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Smartwatch-Tracking"
-                        android:textColor="@color/pastel_lavender"
-                        android:textStyle="bold"
-                        android:textSize="16sp" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Starte ein freies Training in PhaseFit. Puls und Kalorien werden im Hintergrund über deine Fitbit-Uhr aufgezeichnet und nach dem Training in deinen Verlauf geladen."
-                        android:textColor="@android:color/darker_gray"
-                        android:layout_marginTop="8dp"
-                        android:textSize="14sp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnStartLiveWorkoutFromCard"
-                        style="@style/Widget.Material3.Button"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:text="Training jetzt starten"
-                        android:textColor="@color/white"
-                        android:backgroundTint="@color/pastel_lavender"
-                        app:cornerRadius="12dp" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
 
             <!-- Colleague's Feature: Wo bist du? -->
             <TextView

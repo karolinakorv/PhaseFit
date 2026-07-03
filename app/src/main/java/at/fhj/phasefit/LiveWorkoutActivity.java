@@ -26,7 +26,7 @@ import at.fhj.phasefit.database.AppDatabase;
 import at.fhj.phasefit.database.WorkoutSession;
 import at.fhj.phasefit.database.WorkoutSet;
 
-public class LiveWorkoutActivity extends AppCompatActivity {
+public class LiveWorkoutActivity extends BaseActivity {
 
     private TextView tvTimer;
     private LinearLayout llExercisesContainer;
@@ -70,6 +70,12 @@ public class LiveWorkoutActivity extends AppCompatActivity {
         // Startzeit festhalten und Timer starten
         startTime = System.currentTimeMillis();
         timerHandler.postDelayed(timerRunnable, 0);
+
+        // Preload exercise if passed in intent from Workout recommendations page
+        String initialExercise = getIntent().getStringExtra("INITIAL_EXERCISE");
+        if (initialExercise != null && !initialExercise.isEmpty()) {
+            addExerciseToUI(initialExercise);
+        }
 
         findViewById(R.id.btnAddExercise).setOnClickListener(v -> showAddExerciseDialog());
         findViewById(R.id.btnFinishWorkout).setOnClickListener(v -> showFinishConfirmationDialog());

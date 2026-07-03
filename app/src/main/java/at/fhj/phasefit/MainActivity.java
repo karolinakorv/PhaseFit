@@ -31,7 +31,7 @@ import at.fhj.phasefit.database.AppDatabase;
 import at.fhj.phasefit.database.MoodEntry;
 import at.fhj.phasefit.database.PeriodEntry;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends BaseActivity {
 
     private TextView tvCurrentPhase, tvPhaseDay, tvEnergyLevel, tvReadiness, tvWorkoutRecommendation, tvBestWorkout;
     private MaterialToolbar toolbar;
@@ -54,7 +54,8 @@ public class MainActivity extends AppCompatActivity {
         SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
         String name = prefs.getString("user_name", "User");
         if (getSupportActionBar() != null) {
-            getSupportActionBar().setTitle("Hallo " + name);
+            String hello = prefs.getString("app_language", "de").equals("en") ? "Hello " : "Hallo ";
+            getSupportActionBar().setTitle(hello + name);
         }
 
         findViewById(R.id.btnLogPeriod).setOnClickListener(v -> startActivity(new Intent(this, PeriodLogActivity.class)));
@@ -121,14 +122,20 @@ public class MainActivity extends AppCompatActivity {
         PeriodEntry lastEntry = db.periodDao().getLastEntry();
         SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
         
+        String lang = prefs.getString("app_language", "de");
+        boolean isEn = lang.equals("en");
+
         // Load pain and last mood
         int painLevel = prefs.getInt("current_pain_level", 0);
         List<MoodEntry> moods = db.moodDao().getAllEntries();
         String lastMood = moods.isEmpty() ? "" : moods.get(0).moodName;
 
         if (lastEntry == null) {
-            updateDashboard("Unbekannt", 0, "Logge Daten", "Warte auf Input", 
-                "Bitte trage deine letzte Periode ein, damit ich deinen Zyklus berechnen kann!", "N/A");
+            String uPhase = isEn ? "Unknown" : "Unbekannt";
+            String uEnergy = isEn ? "Log Data" : "Logge Daten";
+            String uReadiness = isEn ? "Waiting for Input" : "Warte auf Input";
+            String uRec = isEn ? "Please log your last period to calculate your cycle!" : "Bitte trage deine letzte Periode ein, damit ich deinen Zyklus berechnen kann!";
+            updateDashboard(uPhase, 0, uEnergy, uReadiness, uRec, "N/A");
             return;
         }
 
@@ -141,21 +148,29 @@ public class MainActivity extends AppCompatActivity {
 
         // Default Phase Logic
         if (cycleDay <= 5) {
-            phase = "Menstruation"; energy = "Niedrig"; readiness = "Sanftes Training";
-            recommendation = "Dein Körper reinigt sich. Gönn dir Ruhe oder sanftes Yoga.";
-            bestWorkout = "Yoga & Stretching";
+            phase = isEn ? "Menstruation" : "Menstruation";
+            energy = isEn ? "Low" : "Niedrig";
+            readiness = isEn ? "Gentle Training" : "Sanftes Training";
+            recommendation = isEn ? "Your body is clearing itself. Treat yourself to rest or gentle yoga." : "Dein Körper reinigt sich. Gönn dir Ruhe oder sanftes Yoga.";
+            bestWorkout = isEn ? "Yoga & Stretching" : "Yoga & Stretching";
         } else if (cycleDay <= 13) {
-            phase = "Follikelphase"; energy = "Steigend"; readiness = "Action-Ready";
-            recommendation = "Dein Östrogen steigt! Perfekt für Krafttraining.";
-            bestWorkout = "Krafttraining & HIIT";
+            phase = isEn ? "Follicular Phase" : "Follikelphase";
+            energy = isEn ? "Rising" : "Steigend";
+            readiness = isEn ? "Action-Ready" : "Action-Ready";
+            recommendation = isEn ? "Your estrogen is rising! Perfect for strength training." : "Dein Östrogen steigt! Perfekt für Krafttraining.";
+            bestWorkout = isEn ? "Strength & HIIT" : "Krafttraining & HIIT";
         } else if (cycleDay == 14) {
-            phase = "Ovulation"; energy = "Maximum"; readiness = "High Performance";
-            recommendation = "Du bist am leistungsfähigsten. Zeit für Sprints!";
-            bestWorkout = "Sprints & Kraftsport";
+            phase = isEn ? "Ovulation" : "Ovulation";
+            energy = isEn ? "Maximum" : "Maximum";
+            readiness = isEn ? "High Performance" : "High Performance";
+            recommendation = isEn ? "You are at your peak performance. Time for sprints!" : "Du bist am leistungsfähigsten. Zeit für Sprints!";
+            bestWorkout = isEn ? "Sprints & Strength Training" : "Sprints & Kraftsport";
         } else {
-            phase = "Lutealphase"; energy = "Abnehmend"; readiness = "Moderates Training";
-            recommendation = "Hör auf dein Bauchgefühl. Zeit für Pilates.";
-            bestWorkout = "Pilates & Flow-Yoga";
+            phase = isEn ? "Luteal Phase" : "Lutealphase";
+            energy = isEn ? "Decreasing" : "Abnehmend";
+            readiness = isEn ? "Moderate Training" : "Moderates Training";
+            recommendation = isEn ? "Listen to your body. Time for pilates." : "Hör auf dein Bauchgefühl. Zeit für Pilates.";
+            bestWorkout = isEn ? "Pilates & Flow Yoga" : "Pilates & Flow-Yoga";
         }
 
         // Load Fitbit details
@@ -165,24 +180,34 @@ public class MainActivity extends AppCompatActivity {
 
         // Logic Override for Mood, Pain and Fitbit Sleep
         if (painLevel > 5) {
-            readiness = "Erholung";
-            recommendation = "Schmerzlevel " + painLevel + "/10: Heute bitte relaxen. Dein Körper braucht Ruhe. Ein gemütlicher Spaziergang ist okay, aber kein hartes Workout!";
+            readiness = isEn ? "Recovery" : "Erholung";
+            recommendation = isEn 
+                ? "Pain level " + painLevel + "/10: Please relax today. Your body needs rest. A leisurely walk is okay, but no hard workout!" 
+                : "Schmerzlevel " + painLevel + "/10: Heute bitte relaxen. Dein Körper braucht Ruhe. Ein gemütlicher Spaziergang ist okay, aber kein hartes Workout!";
         } else if (lastMood.equalsIgnoreCase("Müde")) {
-            readiness = "Regeneration";
-            recommendation = "Du fühlst dich müde. Mach heute nur einen gemütlichen Spaziergang und entspann dich.";
+            readiness = isEn ? "Regeneration" : "Regeneration";
+            recommendation = isEn 
+                ? "You feel tired. Just take a leisurely walk today and relax." 
+                : "Du fühlst dich müde. Mach heute nur einen gemütlichen Spaziergang und entspann dich.";
         } else if (fitbitSleep > 0.0f && fitbitSleep < 6.0f) {
-            readiness = "Regeneration (Schlafmangel)";
-            recommendation = String.format(Locale.getDefault(),
-                "Du hast letzte Nacht nur %.1f Stunden geschlafen. Mache heute ein regeneratives Training (z.B. Stretching oder Gehen).",
-                fitbitSleep);
+            readiness = isEn ? "Regeneration (Sleep Deprived)" : "Regeneration (Schlafmangel)";
+            recommendation = isEn
+                ? String.format(Locale.getDefault(), "You only slept %.1f hours last night. Do a regenerative workout today (e.g. stretching or walking).", fitbitSleep)
+                : String.format(Locale.getDefault(), "Du hast letzte Nacht nur %.1f Stunden geschlafen. Mache heute ein regeneratives Training (z.B. Stretching oder Gehen).", fitbitSleep);
         }
 
         updateDashboard(phase, cycleDay, energy, readiness, recommendation, bestWorkout);
     }
 
     private void updateDashboard(String phase, int day, String energy, String readiness, String recommendation, String bestWorkout) {
+        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
+        boolean isEn = prefs.getString("app_language", "de").equals("en");
+
         if (tvCurrentPhase != null) tvCurrentPhase.setText(phase);
-        if (tvPhaseDay != null) tvPhaseDay.setText(day > 0 ? "Tag " + day + " von 28" : "Keine Daten");
+        if (tvPhaseDay != null) {
+            String dayText = isEn ? "Day " + day + " of 28" : "Tag " + day + " von 28";
+            tvPhaseDay.setText(day > 0 ? dayText : (isEn ? "No data" : "Keine Daten"));
+        }
         if (tvEnergyLevel != null) tvEnergyLevel.setText(energy);
         if (tvReadiness != null) tvReadiness.setText(readiness);
         if (tvWorkoutRecommendation != null) tvWorkoutRecommendation.setText(recommendation);

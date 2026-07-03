@@ -22,7 +22,7 @@ import java.util.List;
 import at.fhj.phasefit.database.AppDatabase;
 import at.fhj.phasefit.database.SymptomEntry;
 
-public class SymptomsActivity extends AppCompatActivity {
+public class SymptomsActivity extends BaseActivity {
 
     private int currentPainLevel = 0;
 

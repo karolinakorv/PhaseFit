@@ -3,7 +3,7 @@ package at.fhj.phasefit;
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class PermissionsRationaleActivity extends AppCompatActivity {
+public class PermissionsRationaleActivity extends BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

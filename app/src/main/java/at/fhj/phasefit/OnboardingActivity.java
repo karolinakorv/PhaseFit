@@ -14,7 +14,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import at.fhj.phasefit.database.AppDatabase;
 import at.fhj.phasefit.database.UserEntry;
 
-public class OnboardingActivity extends AppCompatActivity {
+public class OnboardingActivity extends BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

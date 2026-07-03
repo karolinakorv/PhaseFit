@@ -21,7 +21,7 @@ import at.fhj.phasefit.database.AppDatabase;
 import at.fhj.phasefit.database.WorkoutSession;
 import at.fhj.phasefit.database.WorkoutSet;
 
-public class WorkoutSummaryActivity extends AppCompatActivity {
+public class WorkoutSummaryActivity extends BaseActivity {
 
     private TextView tvSummaryDuration, tvSummaryVolume, tvSummarySets;
     private TextView tvSummaryCalories, tvSummaryAvgHR, tvSummaryMaxHR;

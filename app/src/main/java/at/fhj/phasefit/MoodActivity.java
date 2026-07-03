@@ -9,7 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import at.fhj.phasefit.database.AppDatabase;
 import at.fhj.phasefit.database.MoodEntry;
 
-public class MoodActivity extends AppCompatActivity {
+public class MoodActivity extends BaseActivity {
 
     private String selectedMoodEmoji = "";
     private String selectedMoodName = "";
