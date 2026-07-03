@@ -1,6 +1,7 @@
 package at.fhj.phasefit;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -53,6 +54,10 @@ public class WorkoutActivity extends AppCompatActivity {
         findViewById(R.id.btnInside).setOnClickListener(v -> { selectedLocation = "inside"; updateWorkoutList(); });
         findViewById(R.id.btnOutside).setOnClickListener(v -> { selectedLocation = "outside"; updateWorkoutList(); });
         findViewById(R.id.btnGym).setOnClickListener(v -> { selectedLocation = "gym"; updateWorkoutList(); });
+
+        findViewById(R.id.btnStartLiveWorkout).setOnClickListener(v -> {
+            startActivity(new Intent(this, LiveWorkoutActivity.class));
+        });
 
         findViewById(R.id.btnBackWorkout).setOnClickListener(v -> finish());
     }

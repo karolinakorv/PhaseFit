@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingVertical="4dp">
+
+    <TextView
+        android:id="@+id/tvSetLabel"
+        android:layout_width="60dp"
+        android:layout_height="wrap_content"
+        android:text="Satz 1"
+        android:textColor="@android:color/darker_gray"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/etWeight"
+        android:layout_width="80dp"
+        android:layout_height="wrap_content"
+        android:hint="Gewicht"
+        android:inputType="numberDecimal"
+        android:textSize="14sp"
+        android:layout_marginEnd="8dp"
+        android:gravity="center" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="kg  ×"
+        android:textColor="@android:color/darker_gray"
+        android:layout_marginEnd="16dp" />
+
+    <EditText
+        android:id="@+id/etReps"
+        android:layout_width="60dp"
+        android:layout_height="wrap_content"
+        android:hint="Wdh"
+        android:inputType="number"
+        android:textSize="14sp"
+        android:layout_marginEnd="8dp"
+        android:gravity="center" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Reps"
+        android:textColor="@android:color/darker_gray"
+        android:layout_weight="1" />
+
+    <ImageButton
+        android:id="@+id/btnDeleteSet"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@android:drawable/ic_menu_close_clear_cancel"
+        android:contentDescription="Satz löschen" />
+
+</LinearLayout>
