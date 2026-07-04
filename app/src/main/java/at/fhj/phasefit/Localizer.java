@@ -5,9 +5,9 @@ import android.content.SharedPreferences;
 
 public class Localizer {
     public static String get(Context context, String key) {
-        SharedPreferences prefs = context.getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
+        SharedPreferences prefs = context.getApplicationContext().getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
         String lang = prefs.getString("app_language", "de");
-        boolean isEn = lang.equals("en");
+        boolean isEn = lang.toLowerCase().startsWith("en");
 
         switch (key) {
             // Zyklusphasen
@@ -192,6 +192,54 @@ public class Localizer {
             case "Quelle: ": return isEn ? "Source: " : "Quelle: ";
             case "Quelle: Smartwatch": return isEn ? "Source: Smartwatch" : "Quelle: Smartwatch";
             case "Quelle: PhaseFit": return isEn ? "Source: PhaseFit" : "Quelle: PhaseFit";
+            case " • Quelle: Smartwatch": return isEn ? " • Source: Smartwatch" : " • Quelle: Smartwatch";
+            case " • Quelle: PhaseFit": return isEn ? " • Source: PhaseFit" : " • Quelle: PhaseFit";
+
+            // Workout Activity
+            case "Dein Training": return isEn ? "Your Workout" : "Dein Training";
+            case "Zyklusphase: Lädt...": return isEn ? "Cycle Phase: Loading..." : "Zyklusphase: Lädt...";
+            case "Empfohlenes Training wird geladen...": return isEn ? "Recommended training is loading..." : "Empfohlenes Training wird geladen...";
+            case "Freies Training starten": return isEn ? "Start Free Workout" : "Freies Training starten";
+            case "Wie möchtest du messen?": return isEn ? "How do you want to track?" : "Wie möchtest du messen?";
+            case "Handy": return isEn ? "Phone" : "Handy";
+            case "Uhr": return isEn ? "Watch" : "Uhr";
+            case "Wo bist du?": return isEn ? "Where are you?" : "Wo bist du?";
+            case "Inside": return isEn ? "Indoor" : "Inside";
+            case "Outside": return isEn ? "Outdoor" : "Outside";
+            case "Gym": return isEn ? "Gym" : "Gym";
+            case "Empfehlungen für dich:": return isEn ? "Recommendations for you:" : "Empfehlungen für dich:";
+            case "Dein Trainingsverlauf": return isEn ? "Your Workout History" : "Dein Trainingsverlauf";
+            case "Noch keine Trainings absolviert.": return isEn ? "No workouts completed yet." : "Noch keine Trainings absolviert.";
+            case "Bitte trage deine Periode im Kalender ein, um personalisierte Trainingsempfehlungen zu erhalten.":
+                return isEn ? "Please log your period in the calendar to receive personalized training recommendations." : "Bitte trage deine Periode im Kalender ein, um personalisierte Trainingsempfehlungen zu erhalten.";
+            case "Wichtiger Hinweis": return isEn ? "Important Notice" : "Wichtiger Hinweis";
+            case "Tippe zum Starten": return isEn ? "Tap to start" : "Tippe zum Starten";
+            case "Training löschen": return isEn ? "Delete Workout" : "Training löschen";
+            case "Möchtest du dieses Training wirklich dauerhaft aus deinem Verlauf löschen?":
+                return isEn ? "Do you really want to permanently delete this workout from your history?" : "Möchtest du dieses Training wirklich dauerhaft aus deinem Verlauf löschen?";
+            case "Ja, löschen": return isEn ? "Yes, delete" : "Ja, löschen";
+            case "Abbrechen": return isEn ? "Cancel" : "Abbrechen";
+            case "Training gelöscht": return isEn ? "Workout deleted" : "Training gelöscht";
+
+            case "Achtung: Aufgrund deiner Schmerzen (": return isEn ? "Warning: Due to your pain (" : "Achtung: Aufgrund deiner Schmerzen (";
+            case "/10) solltest du heute lieber pausieren oder nur ganz sanfte Dehnübungen machen.\n\n":
+                return isEn ? "/10) you should take a break today or only do very gentle stretching exercises.\n\n" : "/10) solltest du heute lieber pausieren oder nur ganz sanfte Dehnübungen machen.\n\n";
+            case "Hinweis: Du fühlst dich müde. Reduziere die Intensität und mach heute lieber ein leichtes Regenerationstraining.\n\n":
+                return isEn ? "Note: You feel tired. Reduce the intensity and do a light recovery workout today instead.\n\n" : "Hinweis: Du fühlst dich müde. Reduziere die Intensität und mach heute lieber ein leichtes Regenerationstraining.\n\n";
+            case "In deiner Menstruationsphase ist deine Energie am niedrigsten. Wir empfehlen sanftes Yoga, Stretching oder entspannte Spaziergänge. Vermeide heute schweres Krafttraining.":
+                return isEn ? "In your menstrual phase, your energy is at its lowest. We recommend gentle yoga, stretching, or relaxed walks. Avoid heavy weight training today." : "In deiner Menstruationsphase ist deine Energie am niedrigsten. Wir empfehlen sanftes Yoga, Stretching oder entspannte Spaziergänge. Vermeide heute schweres Krafttraining.";
+            case "Deine Energie steigt spürbar an! Ein optimaler Zeitpunkt, um Kraft und Ausdauer aufzubauen. Perfekt für Kniebeugen, Ausdauersport oder intensiveres Krafttraining.":
+                return isEn ? "Your energy is rising noticeably! An optimal time to build strength and endurance. Perfect for squats, cardio, or more intense weight training." : "Deine Energie steigt spürbar an! Ein optimaler Zeitpunkt, um Kraft und Ausdauer aufzubauen. Perfekt für Kniebeugen, Ausdauersport oder intensiveres Krafttraining.";
+            case "Höchstleistung! Dein Östrogenspiegel ist am höchsten. Du hast maximale Kraft und Ausdauer. Der perfekte Tag für schwere Krafteinheiten (z. B. Kreuzheben) oder High-Intensity-Intervalle.":
+                return isEn ? "Peak performance! Your estrogen levels are at their highest. You have maximum strength and endurance. The perfect day for heavy weight sessions (e.g., deadlifts) or high-intensity intervals." : "Höchstleistung! Dein Östrogenspiegel ist am höchsten. Du hast maximale Kraft und Ausdauer. Der perfekte Tag für schwere Krafteinheiten (z. B. Kreuzheben) oder High-Intensity-Intervalle.";
+            case "Deine Energie nimmt langsam ab. Empfehlenswert sind jetzt moderates Ausdauertraining (z. B. Rudergerät, Crosstrainer) und stabilisierende Kraftübungen (Planks, Core-Training).":
+                return isEn ? "Your energy is slowly decreasing. Moderate endurance training (e.g., rowing machine, elliptical) and stabilizing strength exercises (planks, core training) are recommended now." : "Deine Energie nimmt langsam ab. Empfehlenswert sind jetzt moderates Ausdauertraining (z. B. Rudergerät, Crosstrainer) und stabilisierende Kraftübungen (Planks, Core-Training).";
+
+            case "Aufgrund deiner Schmerzen (": return isEn ? "Due to your pain (" : "Aufgrund deiner Schmerzen (";
+            case "/10) solltest du heute lieber pausieren oder nur ganz sanfte Bewegungen machen.":
+                return isEn ? "/10) you should take a break today or only do very gentle movements." : "/10) solltest du heute lieber pausieren oder nur ganz sanfte Bewegungen machen.";
+            case "Du fühlst dich müde. Hör auf deinen Körper und mach heute eher ein Regenerations-Training.":
+                return isEn ? "You feel tired. Listen to your body and do a recovery workout today." : "Du fühlst dich müde. Hör auf deinen Körper und mach heute eher ein Regenerations-Training.";
 
             // Mood Activity
             case "Wie fühlst du dich?": return isEn ? "How do you feel?" : "Wie fühlst du dich?";

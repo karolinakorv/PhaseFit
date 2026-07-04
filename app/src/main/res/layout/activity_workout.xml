@@ -81,6 +81,7 @@
 
             <!-- Colleague's Feature: Wie möchtest du messen? -->
             <TextView
+                android:id="@+id/tvTrackHeader"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Wie möchtest du messen?"
@@ -207,6 +208,7 @@
 
             <!-- Trainingsverlauf Titel -->
             <TextView
+                android:id="@+id/tvHistoryHeader"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Dein Trainingsverlauf"
