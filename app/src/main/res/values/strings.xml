@@ -21,7 +21,7 @@
     <string name="profile_edit_btn">Profil bearbeiten</string>
     <string name="app_settings_header">App-Einstellungen</string>
     <string name="dark_mode_label">Dunkelmodus</string>
-    <string name="language_label">Sprache / Language</string>
+    <string name="language_label">Sprache</string>
     <string name="fitbit_header">Fitbit Smartwatch-Daten</string>
     <string name="fitbit_sync_btn">Jetzt synchronisieren</string>
 </resources>

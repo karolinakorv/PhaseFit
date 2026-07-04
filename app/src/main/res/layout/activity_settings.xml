@@ -12,9 +12,7 @@
         android:layout_height="?attr/actionBarSize"
         android:background="@color/white"
         app:title="@string/settings_title"
-        app:titleTextColor="@color/pastel_lavender"
-        app:navigationIcon="@android:drawable/ic_menu_revert"
-        app:navigationIconTint="@color/pastel_lavender" />
+        app:titleTextColor="@color/pastel_lavender" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -42,7 +40,6 @@
                     android:padding="20dp">
 
                     <TextView
-                        android:id="@+id/tvProfileHeader"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/profile_header"
@@ -57,7 +54,6 @@
                         android:orientation="horizontal"
                         android:layout_marginBottom="8dp">
                         <TextView
-                            android:id="@+id/tvNameLabel"
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             android:text="@string/profile_name"
@@ -77,7 +73,6 @@
                         android:orientation="horizontal"
                         android:layout_marginBottom="8dp">
                         <TextView
-                            android:id="@+id/tvAgeLabel"
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             android:text="@string/profile_age"
@@ -96,7 +91,6 @@
                         android:orientation="horizontal"
                         android:layout_marginBottom="8dp">
                         <TextView
-                            android:id="@+id/tvHeightLabel"
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             android:text="@string/profile_height"
@@ -115,7 +109,6 @@
                         android:orientation="horizontal"
                         android:layout_marginBottom="8dp">
                         <TextView
-                            android:id="@+id/tvWeightLabel"
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             android:text="@string/profile_weight"
@@ -134,7 +127,6 @@
                         android:orientation="horizontal"
                         android:layout_marginBottom="16dp">
                         <TextView
-                            android:id="@+id/tvActivityLabel"
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             android:text="@string/profile_activity"
@@ -175,7 +167,6 @@
                     android:padding="20dp">
 
                     <TextView
-                        android:id="@+id/tvAppSettingsHeader"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/app_settings_header"
@@ -196,7 +187,6 @@
 
                     <!-- Language Switcher -->
                     <TextView
-                        android:id="@+id/tvLanguageLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/language_label"
@@ -258,7 +248,6 @@
                     android:padding="20dp">
 
                     <TextView
-                        android:id="@+id/tvFitbitHeader"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/fitbit_header"
@@ -286,15 +275,6 @@
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnBackSettings"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:layout_marginTop="20dp"
-                android:text="Zurück"
-                android:textColor="@color/pastel_lavender" />
 
         </LinearLayout>
     </ScrollView>

@@ -60,7 +60,7 @@ public class CalendarAdapter extends BaseAdapter {
                 tvDayNumber.setTextColor(Color.WHITE);
             } else {
                 viewHighlight.setVisibility(View.GONE);
-                tvDayNumber.setTextColor(Color.BLACK);
+                tvDayNumber.setTextColor(context.getColor(R.color.black));
             }
         }
 

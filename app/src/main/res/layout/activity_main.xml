@@ -57,7 +57,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Aktuelle Phase"
-                        android:textColor="@color/white"
+                        android:textColor="@color/actual_white"
                         android:textSize="14sp" />
 
                     <TextView
@@ -65,7 +65,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Follikelphase"
-                        android:textColor="@color/white"
+                        android:textColor="@color/actual_white"
                         android:textSize="28sp"
                         android:textStyle="bold"
                         android:layout_marginTop="4dp" />
@@ -75,7 +75,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Tag 8 von 28"
-                        android:textColor="@color/white"
+                        android:textColor="@color/actual_white"
                         android:alpha="0.8"
                         android:layout_marginTop="4dp" />
                 </LinearLayout>
@@ -108,14 +108,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Energie"
-                            android:textColor="@color/white"
+                            android:textColor="@color/actual_white"
                             android:textSize="12sp" />
                         <TextView
                             android:id="@+id/tvEnergyLevel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Hoch"
-                            android:textColor="@color/white"
+                            android:textColor="@color/actual_white"
                             android:textSize="18sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -141,14 +141,14 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Status"
-                            android:textColor="@color/white"
+                            android:textColor="@color/actual_white"
                             android:textSize="12sp" />
                         <TextView
                             android:id="@+id/tvReadiness"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Bereit für HIIT"
-                            android:textColor="@color/white"
+                            android:textColor="@color/actual_white"
                             android:textSize="18sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -210,11 +210,11 @@
                         android:id="@+id/tvBestWorkout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
                         android:text="Krafttraining &amp; HIIT"
                         android:textColor="@color/pastel_lavender"
-                        android:textStyle="bold"
-                        android:layout_marginTop="4dp"
-                        android:textSize="14sp" />
+                        android:textSize="14sp"
+                        android:textStyle="normal" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

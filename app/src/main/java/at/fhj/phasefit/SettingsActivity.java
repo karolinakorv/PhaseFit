@@ -21,7 +21,7 @@ public class SettingsActivity extends BaseActivity {
 
     private TextView tvSettingsName, tvSettingsAge, tvSettingsHeight, tvSettingsWeight, tvSettingsActivity;
     private TextView tvFitbitStatus;
-    private MaterialButton btnSyncFitbit, btnEditProfile, btnBackSettings;
+    private MaterialButton btnSyncFitbit, btnEditProfile;
     private MaterialToolbar toolbar;
     private HealthConnectManager healthConnectManager;
 
@@ -50,8 +50,7 @@ public class SettingsActivity extends BaseActivity {
 
         initViews();
 
-        toolbar.setNavigationOnClickListener(v -> goToHome());
-        btnBackSettings.setOnClickListener(v -> goToHome());
+        toolbar.setNavigationOnClickListener(v -> finish());
 
         SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
         
@@ -146,9 +145,6 @@ public class SettingsActivity extends BaseActivity {
         btnSyncFitbit = findViewById(R.id.btnSyncFitbit);
         btnEditProfile = findViewById(R.id.btnEditProfile);
 
-        btnBackSettings = findViewById(R.id.btnBackSettings);
-        btnBackSettings.setText(Localizer.get(this, "Zurück"));
-
         switchDarkMode = findViewById(R.id.switchDarkMode);
         btnLangDe = findViewById(R.id.btnLangDe);
         btnLangEn = findViewById(R.id.btnLangEn);
@@ -164,13 +160,13 @@ public class SettingsActivity extends BaseActivity {
         boolean isEn = lang.equals("en");
 
         if (fitbitSleep > 0.0f || fitbitSteps > 0L || fitbitHeartRate > 0) {
-            String format = isEn 
-                ? "Last synced:\nSleep: %.1fh | Steps: %d | HR: %d bpm" 
+            String format = isEn
+                ? "Last synced:\nSleep: %.1fh | Steps: %d | HR: %d bpm"
                 : "Zuletzt synchronisiert:\nSchlaf: %.1fh | Schritte: %d | Puls: %d bpm";
             tvFitbitStatus.setText(String.format(Locale.getDefault(), format, fitbitSleep, fitbitSteps, fitbitHeartRate));
         } else {
-            String defaultText = isEn 
-                ? "Not connected. Tap Sync below." 
+            String defaultText = isEn
+                ? "Not connected. Tap Sync below."
                 : "Nicht verbunden. Tippe unten auf Synchronisieren.";
             tvFitbitStatus.setText(defaultText);
         }
@@ -208,13 +204,6 @@ public class SettingsActivity extends BaseActivity {
     private void restartApp() {
         Intent intent = new Intent(this, MainActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        finish();
-    }
-
-    private void goToHome() {
-        Intent intent = new Intent(this, MainActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         startActivity(intent);
         finish();
     }

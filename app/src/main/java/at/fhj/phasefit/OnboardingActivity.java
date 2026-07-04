@@ -52,28 +52,29 @@ public class OnboardingActivity extends BaseActivity {
         // Localize Static Text
         tvTitle.setText(isEn ? "Welcome to PhaseFit" : "Willkommen bei PhaseFit");
         tvSubtitle.setText(isEn ? "Tell us a bit about yourself" : "Erzähl uns ein bisschen über dich");
-        tvActivityTitle.setText(isEn ? "How active are you?" : "Wie aktiv bist du?");
+        tvActivityTitle.setText(isEn ? "How often do you do sports?" : "Wie oft trainierst du?");
         btnContinue.setText(isEn ? "Continue" : "Weiter");
 
         tilName.setHint(isEn ? "Your Name" : "Dein Name");
         tilAge.setHint(isEn ? "Age" : "Alter");
         tilHeight.setHint(isEn ? "Height (cm)" : "Größe (cm)");
         tilWeight.setHint(isEn ? "Weight (kg)" : "Gewicht (kg)");
-        actvActivity.setHint(isEn ? "Select activity level" : "Aktivitätslevel wählen");
+        tilActivity.setHint(isEn ? "Select activity level" : "Aktivitätslevel wählen");
+        actvActivity.setHint(null); // Clear hint from ACTV to avoid overlap issues with TIL
 
         // Setup Activity Level Dropdown
         String[] activityLevels = isEn ? new String[]{
-                "I never do sports",
+                "No Activity",
                 "1-2 times a week",
                 "3-4 times a week",
                 "5-6 times a week",
-                "Every day"
+                "Daily"
         } : new String[]{
-                "Ich mache nie Sport",
+                "Keine Aktivität",
                 "1-2 mal pro Woche",
                 "3-4 mal pro Woche",
                 "5-6 mal pro Woche",
-                "Jeden Tag"
+                "Täglich"
         };
         
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, 
@@ -89,16 +90,16 @@ public class OnboardingActivity extends BaseActivity {
         String savedActivity = prefs.getString("user_activity_level", "");
         // Map saved level if language has changed
         if (!savedActivity.isEmpty()) {
-            if (isEn && savedActivity.equals("Ich mache nie Sport")) savedActivity = "I never do sports";
+            if (isEn && savedActivity.equals("Keine Aktivität")) savedActivity = "No Activity";
             else if (isEn && savedActivity.equals("1-2 mal pro Woche")) savedActivity = "1-2 times a week";
             else if (isEn && savedActivity.equals("3-4 mal pro Woche")) savedActivity = "3-4 times a week";
             else if (isEn && savedActivity.equals("5-6 mal pro Woche")) savedActivity = "5-6 times a week";
-            else if (isEn && savedActivity.equals("Jeden Tag")) savedActivity = "Every day";
-            else if (!isEn && savedActivity.equals("I never do sports")) savedActivity = "Ich mache nie Sport";
+            else if (isEn && savedActivity.equals("Täglich")) savedActivity = "Daily";
+            else if (!isEn && savedActivity.equals("No Activity")) savedActivity = "Keine Aktivität";
             else if (!isEn && savedActivity.equals("1-2 times a week")) savedActivity = "1-2 mal pro Woche";
             else if (!isEn && savedActivity.equals("3-4 times a week")) savedActivity = "3-4 mal pro Woche";
             else if (!isEn && savedActivity.equals("5-6 times a week")) savedActivity = "5-6 mal pro Woche";
-            else if (!isEn && savedActivity.equals("Every day")) savedActivity = "Jeden Tag";
+            else if (!isEn && savedActivity.equals("Daily")) savedActivity = "Täglich";
         }
         actvActivity.setText(savedActivity, false);
 

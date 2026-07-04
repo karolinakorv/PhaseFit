@@ -243,7 +243,7 @@ public class Localizer {
 
             // Mood Activity
             case "Wie fühlst du dich?": return isEn ? "How do you feel?" : "Wie fühlst du dich?";
-            case "Wähle deine Stimmung": return isEn ? "Choose your mood" : "Wähle deine Stimmung";
+            case "Wähle deine Stimmung aus!": return isEn ? "Select your mood!" : "Wähle deine Stimmung aus!";
             case "Stimmung speichern": return isEn ? "Save Mood" : "Stimmung speichern";
             case "Zurück": return isEn ? "Back" : "Zurück";
             case "Bitte wähle eine Stimmung aus!": return isEn ? "Please select a mood!" : "Bitte wähle eine Stimmung aus!";
@@ -252,16 +252,16 @@ public class Localizer {
             case " Jahre": return isEn ? " years" : " Jahre";
 
             // Activity Levels
-            case "Ich mache nie Sport":
-            case "I never do sports": return isEn ? "I never do sports" : "Ich mache nie Sport";
+            case "Keine Aktivität":
+            case "No activity": return isEn ? "No Activity" : "Keine Aktivität";
             case "1-2 mal pro Woche":
             case "1-2 times a week": return isEn ? "1-2 times a week" : "1-2 mal pro Woche";
             case "3-4 mal pro Woche":
             case "3-4 times a week": return isEn ? "3-4 times a week" : "3-4 mal pro Woche";
             case "5-6 mal pro Woche":
             case "5-6 times a week": return isEn ? "5-6 times a week" : "5-6 mal pro Woche";
-            case "Jeden Tag":
-            case "Every day": return isEn ? "Every day" : "Jeden Tag";
+            case "Täglich":
+            case "Daily": return isEn ? "Daily" : "Täglich";
 
             default: return key;
         }
