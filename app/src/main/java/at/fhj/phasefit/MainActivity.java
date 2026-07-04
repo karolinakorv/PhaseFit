@@ -55,7 +55,7 @@ public class MainActivity extends BaseActivity {
         String name = prefs.getString("user_name", "User");
         if (getSupportActionBar() != null) {
             String hello = prefs.getString("app_language", "de").equals("en") ? "Hello " : "Hallo ";
-            getSupportActionBar().setTitle(hello + name);
+            getSupportActionBar().setTitle(hello + name + "!");
         }
 
         findViewById(R.id.btnLogPeriod).setOnClickListener(v -> startActivity(new Intent(this, PeriodLogActivity.class)));
@@ -135,7 +135,7 @@ public class MainActivity extends BaseActivity {
             String uPhase = isEn ? "Unknown" : "Unbekannt";
             String uEnergy = isEn ? "Log Data" : "Logge Daten";
             String uReadiness = isEn ? "Waiting for Input" : "Warte auf Input";
-            String uRec = isEn ? "Please log your last period to calculate your cycle!" : "Bitte trage deine letzte Periode ein, damit ich deinen Zyklus berechnen kann!";
+            String uRec = isEn ? "Please enter your last period so I can calculate your cycle!" : "Bitte trage deine letzte Periode ein, damit ich deinen Zyklus berechnen kann!";
             updateDashboard(uPhase, 0, uEnergy, uReadiness, uRec, "N/A");
             return;
         }

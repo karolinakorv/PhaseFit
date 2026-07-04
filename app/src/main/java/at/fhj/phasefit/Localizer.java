@@ -143,7 +143,7 @@ public class Localizer {
             case "Logge Daten": return isEn ? "Log Data" : "Logge Daten";
             case "Warte auf Input": return isEn ? "Waiting for Input" : "Warte auf Input";
             case "Bitte trage deine letzte Periode ein, damit ich deinen Zyklus berechnen kann!":
-                return isEn ? "Please log your last period to calculate your cycle!" : "Bitte trage deine letzte Periode ein, damit ich deinen Zyklus berechnen kann!";
+                return isEn ? "Please enter your last period so I can calculate your cycle!" : "Bitte trage deine letzte Periode ein, damit ich deinen Zyklus berechnen kann!";
             case "No data":
             case "Keine Daten": return isEn ? "No data" : "Keine Daten";
             case "Tracking": return isEn ? "Tracking" : "Tracking";
