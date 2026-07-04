@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/white"
-        app:title="@string/settings_title"
+        app:title="Profil &amp; Fitbit"
         app:titleTextColor="@color/pastel_lavender" />
 
     <ScrollView
@@ -40,9 +40,10 @@
                     android:padding="20dp">
 
                     <TextView
+                        android:id="@+id/tvProfileHeader"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/profile_header"
+                        android:text="Deine Profildaten"
                         android:textColor="@color/pastel_lavender"
                         android:textStyle="bold"
                         android:textSize="16sp"
@@ -54,9 +55,10 @@
                         android:orientation="horizontal"
                         android:layout_marginBottom="8dp">
                         <TextView
+                            android:id="@+id/tvNameLabel"
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
-                            android:text="@string/profile_name"
+                            android:text="Name:"
                             android:textColor="@color/text_secondary" />
                         <TextView
                             android:id="@+id/tvSettingsName"
@@ -73,9 +75,10 @@
                         android:orientation="horizontal"
                         android:layout_marginBottom="8dp">
                         <TextView
+                            android:id="@+id/tvAgeLabel"
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
-                            android:text="@string/profile_age"
+                            android:text="Alter:"
                             android:textColor="@color/text_secondary" />
                         <TextView
                             android:id="@+id/tvSettingsAge"
@@ -91,9 +94,10 @@
                         android:orientation="horizontal"
                         android:layout_marginBottom="8dp">
                         <TextView
+                            android:id="@+id/tvHeightLabel"
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
-                            android:text="@string/profile_height"
+                            android:text="Größe:"
                             android:textColor="@color/text_secondary" />
                         <TextView
                             android:id="@+id/tvSettingsHeight"
@@ -109,9 +113,10 @@
                         android:orientation="horizontal"
                         android:layout_marginBottom="8dp">
                         <TextView
+                            android:id="@+id/tvWeightLabel"
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
-                            android:text="@string/profile_weight"
+                            android:text="Gewicht:"
                             android:textColor="@color/text_secondary" />
                         <TextView
                             android:id="@+id/tvSettingsWeight"
@@ -127,9 +132,10 @@
                         android:orientation="horizontal"
                         android:layout_marginBottom="16dp">
                         <TextView
+                            android:id="@+id/tvActivityLabel"
                             android:layout_width="100dp"
                             android:layout_height="wrap_content"
-                            android:text="@string/profile_activity"
+                            android:text="Aktivität:"
                             android:textColor="@color/text_secondary" />
                         <TextView
                             android:id="@+id/tvSettingsActivity"
@@ -144,7 +150,7 @@
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/profile_edit_btn"
+                        android:text="Profil bearbeiten"
                         app:cornerRadius="12dp" />
 
                 </LinearLayout>
@@ -167,9 +173,10 @@
                     android:padding="20dp">
 
                     <TextView
+                        android:id="@+id/tvAppSettingsHeader"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/app_settings_header"
+                        android:text="App-Einstellungen"
                         android:textColor="@color/pastel_lavender"
                         android:textStyle="bold"
                         android:textSize="16sp"
@@ -180,16 +187,17 @@
                         android:id="@+id/switchDarkMode"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/dark_mode_label"
+                        android:text="Dunkelmodus"
                         android:textColor="@color/black"
                         android:textSize="14sp"
                         android:layout_marginBottom="20dp" />
 
                     <!-- Language Switcher -->
                     <TextView
+                        android:id="@+id/tvLanguageLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/language_label"
+                        android:text="Sprache / Language"
                         android:textColor="@color/text_secondary"
                         android:textSize="12sp"
                         android:layout_marginBottom="8dp" />
@@ -248,9 +256,10 @@
                     android:padding="20dp">
 
                     <TextView
+                        android:id="@+id/tvFitbitHeader"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/fitbit_header"
+                        android:text="Fitbit Smartwatch-Daten"
                         android:textColor="@color/pastel_lavender"
                         android:textStyle="bold"
                         android:textSize="16sp" />
@@ -270,11 +279,24 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:text="@string/fitbit_sync_btn"
+                        android:text="Jetzt synchronisieren"
                         app:cornerRadius="12dp" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnBackSettings"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="20dp"
+                android:text="Zurück"
+                android:textColor="@color/pastel_lavender"
+                android:backgroundTint="@color/white"
+                app:strokeColor="@color/pastel_lavender"
+                app:strokeWidth="1dp"
+                app:cornerRadius="12dp" />
 
         </LinearLayout>
     </ScrollView>

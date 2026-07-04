@@ -21,7 +21,7 @@ public class SettingsActivity extends BaseActivity {
 
     private TextView tvSettingsName, tvSettingsAge, tvSettingsHeight, tvSettingsWeight, tvSettingsActivity;
     private TextView tvFitbitStatus;
-    private MaterialButton btnSyncFitbit, btnEditProfile;
+    private MaterialButton btnSyncFitbit, btnEditProfile, btnBackSettings;
     private MaterialToolbar toolbar;
     private HealthConnectManager healthConnectManager;
 
@@ -75,6 +75,13 @@ public class SettingsActivity extends BaseActivity {
         btnEditProfile.setOnClickListener(v -> {
             prefs.edit().putBoolean("onboarding_complete", false).apply();
             startActivity(new Intent(this, OnboardingActivity.class));
+            finish();
+        });
+
+        btnBackSettings.setOnClickListener(v -> {
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
             finish();
         });
 
@@ -144,6 +151,8 @@ public class SettingsActivity extends BaseActivity {
         tvFitbitStatus = findViewById(R.id.tvFitbitStatus);
         btnSyncFitbit = findViewById(R.id.btnSyncFitbit);
         btnEditProfile = findViewById(R.id.btnEditProfile);
+        btnBackSettings = findViewById(R.id.btnBackSettings);
+        btnBackSettings.setText(Localizer.get(this, "Zurück"));
 
         switchDarkMode = findViewById(R.id.switchDarkMode);
         btnLangDe = findViewById(R.id.btnLangDe);
