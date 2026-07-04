@@ -22,27 +22,24 @@ public class MoodActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_mood);
 
-        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
-        boolean isEn = prefs.getString("app_language", "de").equals("en");
-
         MaterialToolbar toolbar = findViewById(R.id.toolbarMood);
         if (toolbar != null) {
-            toolbar.setTitle(isEn ? "How do you feel?" : "Wie fühlst du dich?");
+            toolbar.setTitle(Localizer.get(this, "Wie fühlst du dich?"));
         }
 
         TextView tvHeader = findViewById(R.id.tvSelectMoodHeader);
         if (tvHeader != null) {
-            tvHeader.setText(isEn ? "Choose your mood" : "Wähle deine Stimmung");
+            tvHeader.setText(Localizer.get(this, "Wähle deine Stimmung"));
         }
 
         com.google.android.material.button.MaterialButton btnSave = findViewById(R.id.btnSaveMood);
         if (btnSave != null) {
-            btnSave.setText(isEn ? "Save Mood" : "Stimmung speichern");
+            btnSave.setText(Localizer.get(this, "Stimmung speichern"));
         }
 
         com.google.android.material.button.MaterialButton btnBack = findViewById(R.id.btnBackMood);
         if (btnBack != null) {
-            btnBack.setText(isEn ? "Back" : "Zurück");
+            btnBack.setText(Localizer.get(this, "Zurück"));
         }
 
         setupMoodSelection();
@@ -83,18 +80,15 @@ public class MoodActivity extends BaseActivity {
     }
 
     private void saveMood() {
-        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
-        boolean isEn = prefs.getString("app_language", "de").equals("en");
-
         if (selectedMoodEmoji.isEmpty()) {
-            Toast.makeText(this, isEn ? "Please select a mood!" : "Bitte wähle eine Stimmung aus!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, Localizer.get(this, "Bitte wähle eine Stimmung aus!"), Toast.LENGTH_SHORT).show();
             return;
         }
 
         AppDatabase db = AppDatabase.getInstance(this);
         db.moodDao().insert(new MoodEntry(System.currentTimeMillis(), selectedMoodEmoji, selectedMoodName));
 
-        Toast.makeText(this, (isEn ? "Mood saved! " : "Stimmung gespeichert! ") + selectedMoodEmoji, Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, Localizer.get(this, "Stimmung gespeichert! ") + selectedMoodEmoji, Toast.LENGTH_SHORT).show();
         finish();
     }
 }

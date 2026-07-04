@@ -130,6 +130,59 @@ public class Localizer {
             case "Aktivität": return isEn ? "Activity" : "Aktivität";
 
             // Custom UI keys
+            case "Aktuelle Phase": return isEn ? "Current Phase" : "Aktuelle Phase";
+            case "Energie": return isEn ? "Energy" : "Energie";
+            case "Status": return isEn ? "Status" : "Status";
+            case "Empfehlung des Tages": return isEn ? "Recommendation of the Day" : "Empfehlung des Tages";
+            case "Bestes Workout für diese Phase:": return isEn ? "Best workout for this phase:" : "Bestes Workout für diese Phase:";
+            case "Quick Log": return isEn ? "Quick Log" : "Quick Log";
+            case "Periode": return isEn ? "Period" : "Periode";
+            case "Symptome": return isEn ? "Symptoms" : "Symptome";
+            case "Stimmung": return isEn ? "Mood" : "Stimmung";
+            case "Workouts": return isEn ? "Workouts" : "Workouts";
+            case "Logge Daten": return isEn ? "Log Data" : "Logge Daten";
+            case "Warte auf Input": return isEn ? "Waiting for Input" : "Warte auf Input";
+            case "Bitte trage deine letzte Periode ein, damit ich deinen Zyklus berechnen kann!":
+                return isEn ? "Please log your last period to calculate your cycle!" : "Bitte trage deine letzte Periode ein, damit ich deinen Zyklus berechnen kann!";
+            case "No data":
+            case "Keine Daten": return isEn ? "No data" : "Keine Daten";
+            case "Tracking": return isEn ? "Tracking" : "Tracking";
+            case "Profile":
+            case "Profil": return isEn ? "Profile" : "Profil";
+            case "Home": return isEn ? "Home" : "Home";
+            case "Day %d of 28":
+            case "Tag %d von 28": return isEn ? "Day %d of 28" : "Tag %d von 28";
+
+            // Phase Specific Recommendations
+            case "Niedrig": return isEn ? "Low" : "Niedrig";
+            case "Steigend": return isEn ? "Rising" : "Steigend";
+            case "Maximum": return isEn ? "Maximum" : "Maximum";
+            case "Abnehmend": return isEn ? "Decreasing" : "Abnehmend";
+
+            case "Sanftes Training": return isEn ? "Gentle Training" : "Sanftes Training";
+            case "Action-Ready": return isEn ? "Action-Ready" : "Action-Ready";
+            case "High Performance": return isEn ? "High Performance" : "High Performance";
+            case "Moderates Training": return isEn ? "Moderate Training" : "Moderates Training";
+            case "Regeneration": return isEn ? "Regeneration" : "Regeneration";
+            case "Erholung": return isEn ? "Recovery" : "Erholung";
+            case "Regeneration (Schlafmangel)": return isEn ? "Regeneration (Sleep Deprived)" : "Regeneration (Schlafmangel)";
+
+            case "Dein Körper reinigt sich. Gönn dir Ruhe oder sanftes Yoga.":
+                return isEn ? "Your body is clearing itself. Treat yourself to rest or gentle yoga." : "Dein Körper reinigt sich. Gönn dir Ruhe oder sanftes Yoga.";
+            case "Dein Östrogen steigt! Perfekt für Krafttraining.":
+                return isEn ? "Your estrogen is rising! Perfect for strength training." : "Dein Östrogen steigt! Perfekt für Krafttraining.";
+            case "Du bist am leistungsfähigsten. Zeit für Sprints!":
+                return isEn ? "You are at your peak performance. Time for sprints!" : "Du bist am leistungsfähigsten. Zeit für Sprints!";
+            case "Hör auf dein Bauchgefühl. Zeit für Pilates.":
+                return isEn ? "Listen to your body. Time for pilates." : "Hör auf dein Bauchgefühl. Zeit für Pilates.";
+
+            case "Schmerzlevel %d/10: Heute bitte relaxen. Dein Körper braucht Ruhe. Ein gemütlicher Spaziergang ist okay, aber kein hartes Workout!":
+                return isEn ? "Pain level %d/10: Please relax today. Your body needs rest. A leisurely walk is okay, but no hard workout!" : "Schmerzlevel %d/10: Heute bitte relaxen. Dein Körper braucht Ruhe. Ein gemütlicher Spaziergang ist okay, aber kein hartes Workout!";
+            case "Du fühlst dich müde. Mach heute nur einen gemütlichen Spaziergang und entspann dich.":
+                return isEn ? "You feel tired. Just take a leisurely walk today and relax." : "Du fühlst dich müde. Mach heute nur einen gemütlichen Spaziergang und entspann dich.";
+            case "Du hast letzte Nacht nur %.1f Stunden geschlafen. Mache heute ein regeneratives Training (z.B. Stretching oder Gehen).":
+                return isEn ? "You only slept %.1f hours last night. Do a regenerative workout today (e.g. stretching or walking)." : "Du hast letzte Nacht nur %.1f Stunden geschlafen. Mache heute ein regeneratives Training (z.B. Stretching oder Gehen).";
+
             case "Zyklusphase: ": return isEn ? "Cycle Phase: " : "Zyklusphase: ";
             case "Zyklusphase: Unbekannt": return isEn ? "Cycle Phase: Unknown" : "Zyklusphase: Unbekannt";
             case "Profil bearbeiten": return isEn ? "Edit Profile" : "Profil bearbeiten";
@@ -139,6 +192,28 @@ public class Localizer {
             case "Quelle: ": return isEn ? "Source: " : "Quelle: ";
             case "Quelle: Smartwatch": return isEn ? "Source: Smartwatch" : "Quelle: Smartwatch";
             case "Quelle: PhaseFit": return isEn ? "Source: PhaseFit" : "Quelle: PhaseFit";
+
+            // Mood Activity
+            case "Wie fühlst du dich?": return isEn ? "How do you feel?" : "Wie fühlst du dich?";
+            case "Wähle deine Stimmung": return isEn ? "Choose your mood" : "Wähle deine Stimmung";
+            case "Stimmung speichern": return isEn ? "Save Mood" : "Stimmung speichern";
+            case "Zurück": return isEn ? "Back" : "Zurück";
+            case "Bitte wähle eine Stimmung aus!": return isEn ? "Please select a mood!" : "Bitte wähle eine Stimmung aus!";
+            case "Stimmung gespeichert! ": return isEn ? "Mood saved! " : "Stimmung gespeichert! ";
+            case " Tage": return isEn ? " days" : " Tage";
+            case " Jahre": return isEn ? " years" : " Jahre";
+
+            // Activity Levels
+            case "Ich mache nie Sport":
+            case "I never do sports": return isEn ? "I never do sports" : "Ich mache nie Sport";
+            case "1-2 mal pro Woche":
+            case "1-2 times a week": return isEn ? "1-2 times a week" : "1-2 mal pro Woche";
+            case "3-4 mal pro Woche":
+            case "3-4 times a week": return isEn ? "3-4 times a week" : "3-4 mal pro Woche";
+            case "5-6 mal pro Woche":
+            case "5-6 times a week": return isEn ? "5-6 times a week" : "5-6 mal pro Woche";
+            case "Jeden Tag":
+            case "Every day": return isEn ? "Every day" : "Jeden Tag";
 
             default: return key;
         }

@@ -65,10 +65,10 @@ public class SettingsActivity extends BaseActivity {
         boolean isEn = lang.equals("en");
 
         tvSettingsName.setText(name);
-        tvSettingsAge.setText(age + (isEn ? " years" : " Jahre"));
+        tvSettingsAge.setText(age + Localizer.get(this, " Jahre"));
         tvSettingsHeight.setText(height + " cm");
         tvSettingsWeight.setText(weight + " kg");
-        tvSettingsActivity.setText(activityLevel);
+        tvSettingsActivity.setText(Localizer.get(this, activityLevel));
 
         displayFitbitStatus();
 

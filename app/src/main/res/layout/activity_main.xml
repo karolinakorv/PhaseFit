@@ -53,6 +53,7 @@
                     android:gravity="center">
 
                     <TextView
+                        android:id="@+id/tvCurrentPhaseLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Aktuelle Phase"
@@ -103,6 +104,7 @@
                         android:orientation="vertical"
                         android:padding="16dp">
                         <TextView
+                            android:id="@+id/tvEnergyLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Energie"
@@ -135,6 +137,7 @@
                         android:orientation="vertical"
                         android:padding="16dp">
                         <TextView
+                            android:id="@+id/tvStatusLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Status"
@@ -170,6 +173,7 @@
                     android:padding="20dp">
 
                     <TextView
+                        android:id="@+id/tvRecommendationLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Empfehlung des Tages"
@@ -193,6 +197,7 @@
                         android:background="#EEEEEE" />
 
                     <TextView
+                        android:id="@+id/tvBestWorkoutLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Bestes Workout für diese Phase:"
@@ -216,6 +221,7 @@
 
             <!-- Action Buttons -->
             <TextView
+                android:id="@+id/tvQuickLogLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Quick Log"

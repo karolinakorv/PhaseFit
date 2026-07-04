@@ -50,7 +50,7 @@ public class PeriodHistoryAdapter extends RecyclerView.Adapter<PeriodHistoryAdap
 
         long diff = entry.endDate - entry.startDate;
         long days = TimeUnit.MILLISECONDS.toDays(diff) + 1;
-        holder.tvPeriodDuration.setText(days + " Tage");
+        holder.tvPeriodDuration.setText(days + Localizer.get(holder.itemView.getContext(), " Tage"));
 
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             private long lastClickTime = 0;

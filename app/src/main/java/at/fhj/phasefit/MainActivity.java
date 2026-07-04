@@ -33,7 +33,7 @@ import at.fhj.phasefit.database.PeriodEntry;
 
 public class MainActivity extends BaseActivity {
 
-    private TextView tvCurrentPhase, tvPhaseDay, tvEnergyLevel, tvReadiness, tvWorkoutRecommendation, tvBestWorkout;
+    private TextView tvCurrentPhaseLabel, tvCurrentPhase, tvPhaseDay, tvEnergyLevel, tvReadiness, tvWorkoutRecommendation, tvBestWorkout;
     private MaterialToolbar toolbar;
 
     @Override
@@ -80,6 +80,7 @@ public class MainActivity extends BaseActivity {
 
     private void initViews() {
         toolbar = findViewById(R.id.toolbar);
+        tvCurrentPhaseLabel = findViewById(R.id.tvCurrentPhaseLabel);
         tvCurrentPhase = findViewById(R.id.tvCurrentPhase);
         tvPhaseDay = findViewById(R.id.tvPhaseDay);
         tvEnergyLevel = findViewById(R.id.tvEnergyLevel);
@@ -121,7 +122,7 @@ public class MainActivity extends BaseActivity {
         AppDatabase db = AppDatabase.getInstance(this);
         PeriodEntry lastEntry = db.periodDao().getLastEntry();
         SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
-        
+
         String lang = prefs.getString("app_language", "de");
         boolean isEn = lang.equals("en");
 
@@ -203,6 +204,7 @@ public class MainActivity extends BaseActivity {
         SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
         boolean isEn = prefs.getString("app_language", "de").equals("en");
 
+        if (tvCurrentPhaseLabel != null) tvCurrentPhaseLabel.setText(Localizer.get(this, "Aktuelle Phase"));
         if (tvCurrentPhase != null) tvCurrentPhase.setText(phase);
         if (tvPhaseDay != null) {
             String dayText = isEn ? "Day " + day + " of 28" : "Tag " + day + " von 28";
