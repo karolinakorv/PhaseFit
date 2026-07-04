@@ -34,6 +34,8 @@ import at.fhj.phasefit.database.PeriodEntry;
 public class MainActivity extends BaseActivity {
 
     private TextView tvCurrentPhaseLabel, tvCurrentPhase, tvPhaseDay, tvEnergyLevel, tvReadiness, tvWorkoutRecommendation, tvBestWorkout;
+    private TextView tvEnergyLabel, tvStatusLabel, tvRecommendationLabel, tvBestWorkoutLabel, tvQuickLogLabel;
+    private MaterialButton btnLogPeriod, btnLogSymptoms, btnLogMood, btnViewInsights;
     private MaterialToolbar toolbar;
 
     @Override
@@ -87,6 +89,17 @@ public class MainActivity extends BaseActivity {
         tvReadiness = findViewById(R.id.tvReadiness);
         tvWorkoutRecommendation = findViewById(R.id.tvWorkoutRecommendation);
         tvBestWorkout = findViewById(R.id.tvBestWorkout);
+
+        tvEnergyLabel = findViewById(R.id.tvEnergyLabel);
+        tvStatusLabel = findViewById(R.id.tvStatusLabel);
+        tvRecommendationLabel = findViewById(R.id.tvRecommendationLabel);
+        tvBestWorkoutLabel = findViewById(R.id.tvBestWorkoutLabel);
+        tvQuickLogLabel = findViewById(R.id.tvQuickLogLabel);
+
+        btnLogPeriod = findViewById(R.id.btnLogPeriod);
+        btnLogSymptoms = findViewById(R.id.btnLogSymptoms);
+        btnLogMood = findViewById(R.id.btnLogMood);
+        btnViewInsights = findViewById(R.id.btnViewInsights);
     }
 
     @Override
@@ -214,6 +227,17 @@ public class MainActivity extends BaseActivity {
         if (tvReadiness != null) tvReadiness.setText(readiness);
         if (tvWorkoutRecommendation != null) tvWorkoutRecommendation.setText(recommendation);
         if (tvBestWorkout != null) tvBestWorkout.setText(bestWorkout);
+
+        if (tvEnergyLabel != null) tvEnergyLabel.setText(Localizer.get(this, "Energie"));
+        if (tvStatusLabel != null) tvStatusLabel.setText(Localizer.get(this, "Status"));
+        if (tvRecommendationLabel != null) tvRecommendationLabel.setText(Localizer.get(this, "Empfehlung des Tages"));
+        if (tvBestWorkoutLabel != null) tvBestWorkoutLabel.setText(Localizer.get(this, "Bestes Workout für diese Phase:"));
+        if (tvQuickLogLabel != null) tvQuickLogLabel.setText(Localizer.get(this, "Quick Log"));
+
+        if (btnLogPeriod != null) btnLogPeriod.setText(Localizer.get(this, "Periode"));
+        if (btnLogSymptoms != null) btnLogSymptoms.setText(Localizer.get(this, "Symptome"));
+        if (btnLogMood != null) btnLogMood.setText(Localizer.get(this, "Stimmung"));
+        if (btnViewInsights != null) btnViewInsights.setText(Localizer.get(this, "Workouts"));
     }
 
     private void showToast(String message) {
