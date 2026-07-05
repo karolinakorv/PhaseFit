@@ -307,4 +307,54 @@ class HealthConnectManager {
             else -> "Aktivität"
         }
     }
+
+    /**
+     * Schreibt ein in PhaseFit durchgeführtes Workout zurück in Health Connect.
+     */
+    fun writeWorkoutSession(
+        context: Context,
+        title: String,
+        startTime: Instant,
+        endTime: Instant,
+        calories: Double = 0.0
+    ) {
+        if (!isHealthConnectAvailable(context)) return
+
+        val client = HealthConnectClient.getOrCreate(context)
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val records = mutableListOf<androidx.health.connect.client.records.Record>()
+                
+                // 1. Die eigentliche Trainingssitzung
+                records.add(
+                    ExerciseSessionRecord(
+                        startTime = startTime,
+                        startZoneOffset = null,
+                        endTime = endTime,
+                        endZoneOffset = null,
+                        exerciseType = ExerciseSessionRecord.EXERCISE_TYPE_STRENGTH_TRAINING,
+                        title = title,
+                        notes = "Logged via PhaseFit"
+                    )
+                )
+
+                // 2. Kalorienverbrauch (falls vorhanden)
+                if (calories > 0) {
+                    records.add(
+                        ActiveCaloriesBurnedRecord(
+                            startTime = startTime,
+                            startZoneOffset = null,
+                            endTime = endTime,
+                            endZoneOffset = null,
+                            energy = androidx.health.connect.client.units.Energy.kilocalories(calories)
+                        )
+                    )
+                }
+
+                client.insertRecords(records)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+    }
 }

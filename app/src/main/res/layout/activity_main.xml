@@ -212,7 +212,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="Krafttraining &amp; HIIT"
-                        android:textColor="@color/pastel_lavender"
+                        android:textColor="@color/black"
                         android:textSize="14sp"
                         android:textStyle="normal" />
 
@@ -234,8 +234,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:columnCount="2"
-                android:alignmentMode="alignMargins">
+                android:alignmentMode="alignMargins"
+                android:columnCount="2">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnLogPeriod"
@@ -278,18 +278,18 @@
                     app:cornerRadius="12dp" />
             </GridLayout>
 
+            <com.google.android.material.bottomnavigation.BottomNavigationView
+                android:id="@+id/bottom_navigation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:background="@color/white"
+                app:itemIconTint="@color/soft_pink"
+                app:itemTextColor="@color/pastel_lavender"
+                app:labelVisibilityMode="labeled"
+                app:menu="@menu/bottom_nav_menu" />
+
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/bottom_navigation"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:background="@color/white"
-        app:itemIconTint="@color/soft_pink"
-        app:itemTextColor="@color/pastel_lavender"
-        app:labelVisibilityMode="labeled"
-        app:menu="@menu/bottom_nav_menu" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
