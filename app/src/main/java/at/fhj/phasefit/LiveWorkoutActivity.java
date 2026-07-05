@@ -165,6 +165,10 @@ public class LiveWorkoutActivity extends BaseActivity implements SensorEventList
     }
 
     private void vibrateOnRep() {
+        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
+        if (!prefs.getBoolean("vibration_enabled", true)) {
+            return;
+        }
         Vibrator vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
         if (vibrator != null && vibrator.hasVibrator()) {
             vibrator.vibrate(VibrationEffect.createOneShot(100, VibrationEffect.DEFAULT_AMPLITUDE));

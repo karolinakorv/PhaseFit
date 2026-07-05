@@ -220,6 +220,8 @@ public class Localizer {
             case "Ja, löschen": return isEn ? "Yes, delete" : "Ja, löschen";
             case "Abbrechen": return isEn ? "Cancel" : "Abbrechen";
             case "Training gelöscht": return isEn ? "Workout deleted" : "Training gelöscht";
+            case "Vibration bei Wiederholungen": return isEn ? "Vibration on repetitions" : "Vibration bei Wiederholungen";
+            case "Dunkelmodus": return isEn ? "Dark Mode" : "Dunkelmodus";
 
             case "Achtung: Aufgrund deiner Schmerzen (": return isEn ? "Warning: Due to your pain (" : "Achtung: Aufgrund deiner Schmerzen (";
             case "/10) solltest du heute lieber pausieren oder nur ganz sanfte Dehnübungen machen.\n\n":

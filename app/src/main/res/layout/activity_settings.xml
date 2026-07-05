@@ -190,6 +190,16 @@
                         android:text="Dunkelmodus"
                         android:textColor="@color/black"
                         android:textSize="14sp"
+                        android:layout_marginBottom="12dp" />
+
+                    <!-- Vibration Switch -->
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/switchVibration"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Vibration bei Wiederholungen"
+                        android:textColor="@color/black"
+                        android:textSize="14sp"
                         android:layout_marginBottom="20dp" />
 
                     <!-- Language Switcher -->

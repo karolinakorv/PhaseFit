@@ -25,7 +25,7 @@ public class SettingsActivity extends BaseActivity {
     private MaterialToolbar toolbar;
     private HealthConnectManager healthConnectManager;
 
-    private androidx.appcompat.widget.SwitchCompat switchDarkMode;
+    private androidx.appcompat.widget.SwitchCompat switchDarkMode, switchVibration;
     private MaterialButton btnLangDe, btnLangEn;
 
     private final ActivityResultLauncher<Set<String>> requestPermissionLauncher =
@@ -103,6 +103,7 @@ public class SettingsActivity extends BaseActivity {
 
         // App settings controls setup
         switchDarkMode.setChecked(prefs.getBoolean("dark_mode", false));
+        switchDarkMode.setText(Localizer.get(this, "Dunkelmodus"));
         switchDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
             prefs.edit().putBoolean("dark_mode", isChecked).apply();
             if (isChecked) {
@@ -111,6 +112,12 @@ public class SettingsActivity extends BaseActivity {
                 AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
             }
             recreate();
+        });
+
+        switchVibration.setChecked(prefs.getBoolean("vibration_enabled", true));
+        switchVibration.setText(Localizer.get(this, "Vibration bei Wiederholungen"));
+        switchVibration.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            prefs.edit().putBoolean("vibration_enabled", isChecked).apply();
         });
 
         int activeBg = androidx.core.content.ContextCompat.getColor(this, R.color.pastel_lavender);
@@ -142,19 +149,46 @@ public class SettingsActivity extends BaseActivity {
     }
 
     private void initViews() {
+        SharedPreferences prefs = getSharedPreferences("PhaseFitPrefs", Context.MODE_PRIVATE);
+        boolean isEn = prefs.getString("app_language", "de").equals("en");
+
         toolbar = findViewById(R.id.toolbarSettings);
+        toolbar.setTitle(isEn ? "Profile & Fitbit" : "Profil & Fitbit");
+
         tvSettingsName = findViewById(R.id.tvSettingsName);
         tvSettingsAge = findViewById(R.id.tvSettingsAge);
         tvSettingsHeight = findViewById(R.id.tvSettingsHeight);
         tvSettingsWeight = findViewById(R.id.tvSettingsWeight);
         tvSettingsActivity = findViewById(R.id.tvSettingsActivity);
         tvFitbitStatus = findViewById(R.id.tvFitbitStatus);
+
+        TextView tvProfileHeader = findViewById(R.id.tvProfileHeader);
+        tvProfileHeader.setText(isEn ? "Your Profile Data" : "Deine Profildaten");
+
+        ((TextView)findViewById(R.id.tvNameLabel)).setText(isEn ? "Name:" : "Name:");
+        ((TextView)findViewById(R.id.tvAgeLabel)).setText(isEn ? "Age:" : "Alter:");
+        ((TextView)findViewById(R.id.tvHeightLabel)).setText(isEn ? "Height:" : "Größe:");
+        ((TextView)findViewById(R.id.tvWeightLabel)).setText(isEn ? "Weight:" : "Gewicht:");
+        ((TextView)findViewById(R.id.tvActivityLabel)).setText(isEn ? "Activity:" : "Aktivität:");
+
         btnSyncFitbit = findViewById(R.id.btnSyncFitbit);
+        btnSyncFitbit.setText(isEn ? "Sync Now" : "Jetzt synchronisieren");
+
         btnEditProfile = findViewById(R.id.btnEditProfile);
+        btnEditProfile.setText(isEn ? "Edit Profile" : "Profil bearbeiten");
+
         btnBackSettings = findViewById(R.id.btnBackSettings);
         btnBackSettings.setText(Localizer.get(this, "Zurück"));
 
+        TextView tvAppSettingsHeader = findViewById(R.id.tvAppSettingsHeader);
+        tvAppSettingsHeader.setText(isEn ? "App Settings" : "App-Einstellungen");
+
         switchDarkMode = findViewById(R.id.switchDarkMode);
+        switchVibration = findViewById(R.id.switchVibration);
+
+        TextView tvFitbitHeader = findViewById(R.id.tvFitbitHeader);
+        tvFitbitHeader.setText(isEn ? "Fitbit Smartwatch Data" : "Fitbit Smartwatch-Daten");
+
         btnLangDe = findViewById(R.id.btnLangDe);
         btnLangEn = findViewById(R.id.btnLangEn);
     }
