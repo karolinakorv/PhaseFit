@@ -4,9 +4,16 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
@@ -26,7 +33,7 @@ import at.fhj.phasefit.database.AppDatabase;
 import at.fhj.phasefit.database.WorkoutSession;
 import at.fhj.phasefit.database.WorkoutSet;
 
-public class LiveWorkoutActivity extends BaseActivity {
+public class LiveWorkoutActivity extends BaseActivity implements SensorEventListener {
 
     private TextView tvTimer;
     private LinearLayout llExercisesContainer;
@@ -34,6 +41,14 @@ public class LiveWorkoutActivity extends BaseActivity {
     private final Handler timerHandler = new Handler(Looper.getMainLooper());
     private AppDatabase db;
     private HealthConnectManager healthConnectManager;
+
+    private SensorManager sensorManager;
+    private Sensor accelerometer;
+    private Sensor gyroscope;
+    private EditText activeRepsEditText;
+    private int repCount = 0;
+    private boolean isMoving = false;
+    private long lastRepTime = 0;
 
     private final Runnable timerRunnable = new Runnable() {
         @Override
@@ -93,6 +108,71 @@ public class LiveWorkoutActivity extends BaseActivity {
 
         findViewById(R.id.btnAddExercise).setOnClickListener(v -> showAddExerciseDialog());
         findViewById(R.id.btnFinishWorkout).setOnClickListener(v -> showFinishConfirmationDialog());
+
+        sensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
+        if (sensorManager != null) {
+            accelerometer = sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+            gyroscope = sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (sensorManager != null) {
+            if (accelerometer != null) {
+                sensorManager.registerListener(this, accelerometer, SensorManager.SENSOR_DELAY_UI);
+            }
+            if (gyroscope != null) {
+                sensorManager.registerListener(this, gyroscope, SensorManager.SENSOR_DELAY_UI);
+            }
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (sensorManager != null) {
+            sensorManager.unregisterListener(this);
+        }
+    }
+
+    @Override
+    public void onSensorChanged(SensorEvent event) {
+        if (event.sensor.getType() == Sensor.TYPE_ACCELEROMETER) {
+            float x = event.values[0];
+            float y = event.values[1];
+            float z = event.values[2];
+            double magnitude = Math.sqrt(x * x + y * y + z * z);
+
+            // Basic rep counting logic: peak detection
+            if (magnitude > 13.5) { 
+                isMoving = true;
+            } else if (magnitude < 10.5 && isMoving) {
+                long now = System.currentTimeMillis();
+                if (now - lastRepTime > 1000) { // 1 second debounce
+                    repCount++;
+                    lastRepTime = now;
+                    if (activeRepsEditText != null) {
+                        activeRepsEditText.setText(String.valueOf(repCount));
+                        vibrateOnRep();
+                    }
+                }
+                isMoving = false;
+            }
+        }
+        // Gyroscope is registered but accelerometer is primary for simple counting
+    }
+
+    private void vibrateOnRep() {
+        Vibrator vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+        if (vibrator != null && vibrator.hasVibrator()) {
+            vibrator.vibrate(VibrationEffect.createOneShot(100, VibrationEffect.DEFAULT_AMPLITUDE));
+        }
+    }
+
+    @Override
+    public void onAccuracyChanged(Sensor sensor, int accuracy) {
     }
 
     private void showAddExerciseDialog() {
@@ -184,6 +264,15 @@ public class LiveWorkoutActivity extends BaseActivity {
         EditText etReps = setRow.findViewById(R.id.etReps);
         if (etReps != null) {
             etReps.setHint(isEn ? "Reps" : "Wdh");
+            // Disable manual input as requested
+            etReps.setFocusable(false);
+            etReps.setClickable(false);
+            etReps.setCursorVisible(false);
+            
+            // Set this as the active field to receive sensor updates
+            activeRepsEditText = etReps;
+            repCount = 0;
+            etReps.setText("0");
         }
 
         TextView tvRepsLabel = setRow.findViewById(R.id.tvRepsLabel);
@@ -244,45 +333,18 @@ public class LiveWorkoutActivity extends BaseActivity {
                     @Override
                     public void onMetricsLoaded(double activeCalories, int avgHeartRate, int maxHeartRate) {
                         progressDialog.dismiss();
-                        double calories = activeCalories;
-                        int avg = avgHeartRate;
-                        int max = maxHeartRate;
-
-                        // Fallback to simulated data if no real smartwatch sync data is found
-                        long mins = java.time.Duration.between(startInstant, endInstant).toMinutes();
-                        if (mins <= 0) mins = 1;
-                        if (calories <= 0) {
-                            calories = mins * 7.2 + (Math.random() * 20);
-                        }
-                        if (avg <= 0) {
-                            avg = 110 + (int)(Math.random() * 25);
-                        }
-                        if (max <= 0) {
-                            max = avg + 20 + (int)(Math.random() * 15);
-                        }
-
-                        saveWorkoutToDb(endTime, calories, avg, max);
+                        saveWorkoutToDb(endTime, activeCalories, avgHeartRate, maxHeartRate);
                     }
 
                     @Override
                     public void onError(@NonNull Exception exception) {
                         progressDialog.dismiss();
-                        long mins = java.time.Duration.between(startInstant, endInstant).toMinutes();
-                        if (mins <= 0) mins = 1;
-                        double calories = mins * 7.2 + (Math.random() * 20);
-                        int avg = 110 + (int)(Math.random() * 25);
-                        int max = avg + 20 + (int)(Math.random() * 15);
-                        saveWorkoutToDb(endTime, calories, avg, max);
+                        saveWorkoutToDb(endTime, 0, 0, 0);
                     }
                 });
             } else {
                 progressDialog.dismiss();
-                long mins = java.time.Duration.between(startInstant, endInstant).toMinutes();
-                if (mins <= 0) mins = 1;
-                double calories = mins * 7.2 + (Math.random() * 20);
-                int avg = 110 + (int)(Math.random() * 25);
-                int max = avg + 20 + (int)(Math.random() * 15);
-                saveWorkoutToDb(endTime, calories, avg, max);
+                saveWorkoutToDb(endTime, 0, 0, 0);
             }
         });
     }

@@ -150,7 +150,7 @@ public class WorkoutSummaryActivity extends BaseActivity {
         tvSummaryVolume.setText(String.format(Locale.getDefault(), "%.1f kg", totalVolume));
 
         // 5. Fitbit/Smartwatch Werte anzeigen
-        tvSummaryCalories.setText(String.format(Locale.getDefault(), "%.1f kcal", session.caloriesBurned));
+        tvSummaryCalories.setText(session.caloriesBurned > 0 ? String.format(Locale.getDefault(), "%.1f kcal", session.caloriesBurned) : "-");
         tvSummaryAvgHR.setText(session.avgHeartRate > 0 ? session.avgHeartRate + " bpm" : "-");
         tvSummaryMaxHR.setText(session.maxHeartRate > 0 ? session.maxHeartRate + " bpm" : "-");
 
